@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121014">
+    <title>RE:MEMORY</title>
+    <style>body { margin: 0; background: #121014; color: #f4ecdf; font-family: system-ui, sans-serif; } .startup { padding: 2rem; } .startup a { color: #d5b58a; }</style>
+    <!-- source-launcher:start -->
+    <script>
+      if (location.protocol === 'file:') {
+        const launcher = document.createElement('script')
+        launcher.src = './dist/local-entry.js'
+        launcher.onload = () => location.replace('./dist/index.html' + location.hash)
+        launcher.onerror = () => {
+          const showError = () => { document.querySelector('.startup').textContent = '빌드 파일이 없습니다. 프로젝트 폴더에서 npm install, npm run build를 실행한 뒤 다시 열어 주세요.' }
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showError, { once: true })
+          else showError()
+        }
+        document.head.append(launcher)
+      }
+    </script>
+    <!-- source-launcher:end -->
+  </head>
+  <body>
+    <div id="root"><p class="startup">RE:MEMORY를 불러오는 중입니다.</p></div>
+    <noscript><p class="startup">게임을 실행하려면 JavaScript를 활성화하세요.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
