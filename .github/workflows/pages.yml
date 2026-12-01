@@ -1,0 +1,45 @@
+name: Deploy RE MEMORY
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: 방과후 과제
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+        env:
+          VITE_PUBLIC_DEPLOY: 'true'
+      - name: Prepare playable assets
+        run: |
+          find dist/assets -type d \( -name previews -o -name preview \) -prune -exec rm -r -- {} +
+          find dist/assets -type f -name '* - 복사본*' -delete
+          test "$(du -sb dist | cut -f1)" -lt 1000000000
+          test -s dist/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: 방과후 과제/dist
+      - uses: actions/deploy-pages@v4
+        id: deployment

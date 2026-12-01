@@ -1,6 +1,7 @@
 const prefix = 're-memory.account.'
 const legacyOwnerKey = 're-memory.legacy-owner'
 const sessionKey = 're-memory.session'
+const previewAdminEnabled = import.meta.env.VITE_PUBLIC_DEPLOY !== 'true'
 export const adminAccountId = '__local_preview_admin__'
 const encoder = new TextEncoder()
 const toHex = (bytes: Uint8Array) => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
@@ -25,7 +26,7 @@ async function derive(password: string, salt: string) {
 export function activeAccount() {
   try {
     const username = sessionStorage.getItem(sessionKey)
-    return username && (username === adminAccountId || localStorage.getItem(prefix + username)) ? username : null
+    return username && ((previewAdminEnabled && username === adminAccountId) || localStorage.getItem(prefix + username)) ? username : null
   } catch {
     return null
   }
@@ -44,7 +45,7 @@ export function canImportLegacy() {
 export async function accessAccount(input: AccountInput, initialize: (username: string, importLegacy: boolean) => Promise<void>) {
   const username = input.username.trim().toLowerCase()
   if (username === adminAccountId || !/^[a-z0-9_]{3,24}$/.test(username)) throw new Error('사용할 수 없는 아이디입니다. 영문, 숫자, 밑줄로 3~24자 입력해 주세요.')
-  if (input.mode === 'login' && username === 'test' && input.password === '1234') return adminAccountId
+  if (previewAdminEnabled && input.mode === 'login' && username === 'test' && input.password === '1234') return adminAccountId
   const key = prefix + username
   const raw = localStorage.getItem(key)
   if (input.mode === 'login') {
