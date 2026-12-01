@@ -106,3 +106,5 @@ select { background: #30242d; padding: .3rem; }
 .motion-effect { width: 80px; height: 80px; position: absolute; left: calc(50% - 40px); top: -34px; z-index: 2; overflow: hidden; pointer-events: none; display: grid; place-items: center; font-size: 2.2rem; color: #d2edff; text-shadow: 0 0 17px #bfd9ff; }
 .motion-effect.ultimate-motion { color: #ffdba3; text-shadow: 0 0 26px #f5ab70; }
 .motion-effect img { position: absolute; top: 0; width: 400%; height: 100%; max-width: none; }
+.battle-sprite { display: block; position: relative; overflow: hidden; width: min(100%, 96px); aspect-ratio: 1; margin-inline: auto; }
+.battle-sprite img { position: absolute; max-width: none; }

@@ -17,7 +17,8 @@ const selfCost = (amount: number): Effect => ({ type: 'SELF_COST', amount })
 const remove = (name: Status, scope?: Scope): Effect => ({ type: 'REMOVE_STATUS', status: name, scope })
 const attack = (name: string, amount: number): Spec => [name, 1, 'enemy', '적 1명에게 피해 ' + amount + '.', [d(amount)]]
 const defense = (name: string, amount: number, target: 'ally' | 'self' = 'ally'): Spec =>
-  [name, 1, target, (target === 'ally' ? '아군 1명' : '자신') + '에게 보호막 ' + amount + '.', [block(amount)]]
+  [name, 1, target === 'ally' ? 'allies' : 'self',
+    (target === 'ally' ? '아군 전체 공용 보호막 ' : '자신에게 보호막 ') + amount + '.', [block(amount, 'self')]]
 
 const kits: Record<HeroId, Kit> = {
   ian: [attack('기억 절단', 8), defense('기억의 방벽', 9),
@@ -37,7 +38,7 @@ const kits: Record<HeroId, Kit> = {
     ['전장의 기억', 1, 'self', '공격 준비 +8. 카드 1장 드로우.', [status('prepared', 8), draw(1)]],
     ['잊힌 맹세', 3, 'enemies', '자신의 HP 10 소모. 적 전체 피해 28. 소모 후 자신의 HP가 50% 이하라면 각 적에게 추가 피해 8.', [selfCost(10), d(28, { lowSelfExtra: 8 })]]],
   sera: [attack('희미한 빛', 6), defense('잔향의 가호', 10),
-    ['희미한 온기', 1, 'ally', '아군 1명 HP 8 회복. 망각도 −10.', [heal(8), ob(-10)]],
+    ['희미한 온기', 1, 'allies', '아군 전체 HP 8 회복. 망각도 −10.', [heal(8), ob(-10)]],
     ['기억의 자장가', 1, 'none', '망각도 −20. 카드 1장 드로우.', [ob(-20), draw(1)]],
     ['사라지지 않는 약속', 3, 'allies', '아군 전체 HP 15 회복 및 보호막 10. 망각도 −25.', [heal(15), block(10), ob(-25)]]],
   elise: [attack('꿈의 파편', 7), defense('몽환의 장막', 9),
@@ -45,12 +46,12 @@ const kits: Record<HeroId, Kit> = {
     ['꿈의 예지', 1, 'none', '현재 의도 이후의 적 행동을 미리 공개. 카드 2장 드로우.', [{ type: 'REVEAL' }, draw(2)]],
     ['영원한 자장가', 3, 'enemies', '적 전체 피해 12. 일반 적에게 수면 1회, 보스에게 약화 2턴.', [d(12), status('sleep', 1, undefined, 2)]]],
   edwin: [attack('정화 주사', 7), defense('응급 처치', 8),
-    ['기억 봉합', 2, 'ally', '아군 1명 HP 20 회복.', [heal(20)]],
-    ['불순물 제거', 1, 'ally', '아군 1명의 해로운 상태 2개 정화. 카드 1장 드로우.', [{ type: 'CLEANSE', count: 2 }, draw(1)]],
+    ['기억 봉합', 2, 'allies', '아군 전체 HP 20 회복.', [heal(20)]],
+    ['불순물 제거', 1, 'allies', '아군마다 해로운 상태 2개 정화. 카드 1장 드로우.', [{ type: 'CLEANSE', count: 2 }, draw(1)]],
     ['무통의 구원', 3, 'allies', '아군 전체 HP 20 회복 및 모든 해로운 상태 정화. 망각도 −15.', [heal(20), { type: 'CLEANSE', count: Infinity }, ob(-15)]]],
   mia: [attack('종이학 날리기', 6), defense('작은 소원', 11),
     ['소원의 방패', 2, 'allies', '아군 전체 보호막 8.', [block(8)]],
-    ['희망의 종이학', 1, 'ally', '아군 1명 보호막 6. 카드 2장 드로우.', [block(6), draw(2)]],
+    ['희망의 종이학', 1, 'allies', '아군 전체 공용 보호막 6. 카드 2장 드로우.', [block(6, 'self'), draw(2)]],
     ['천 마리의 약속', 3, 'allies', '아군 전체 보호막 18. 각자 다음 공격 피해를 한 번 30% 감소.', [block(18), status('ward', 1)]]],
   kain: [attack('집행 사격', 10), defense('전술 방어', 9, 'self'),
     ['붉은 탄흔', 1, 'enemy', '피해 5. 출혈 2중첩.', [d(5), status('bleed', 2)]],
@@ -65,12 +66,12 @@ const kits: Record<HeroId, Kit> = {
     ['침묵의 준비', 1, 'self', '공격 준비 +10. 보호막 5.', [status('prepared', 10), block(5)]],
     ['종언 집행', 3, 'enemy', '보호막을 무시하는 피해 36. 적 HP 30% 이하라면 기본 피해 +10.', [d(36, { pierce: true, bonus: { when: 'lowTarget', amount: 10 } })]]],
   rivea: [attack('속죄의 사슬', 7), defense('고해의 방패', 10),
-    ['고통의 전이', 2, 'ally-enemy', '선택한 아군 HP 12 회복, 선택한 적에게 피해 12.', [heal(12, 'ally'), d(12, { scope: 'enemy' })]],
+    ['고통의 전이', 2, 'enemy', '아군 전체 HP 12 회복. 앞쪽 적에게 피해 12.', [heal(12, 'allies'), d(12)]],
     ['죄의 인내', 1, 'self', '자신에게 반격 7을 2중첩.', [counter(7, 2)]],
     ['고해의 사슬', 3, 'enemies', '적 전체 피해 16 및 약화 2턴. 아군 전체 보호막 8.', [d(16), status('weak', 2), block(8, 'allies')]]],
   lucia: [attack('잉크 구속', 7), defense('기록 방벽', 8),
     ['기록 분석', 1, 'none', '카드 2장 드로우.', [draw(2)]],
-    ['기록 위조', 2, 'enemy', '선택한 적의 강화 1개 제거. 선택한 다른 손패 카드의 전투 한정 사본 생성.', [{ type: 'DISPEL', count: 1 }, { type: 'DUPLICATE_CARD' }], { handChoice: 'duplicate' }],
+    ['기록 위조', 2, 'enemy', '앞쪽 적의 강화 1개 제거. 선택한 다른 손패 카드의 전투 한정 사본 생성.', [{ type: 'DISPEL', count: 1 }, { type: 'DUPLICATE_CARD' }], { handChoice: 'duplicate' }],
     ['세계의 주석', 3, 'enemies', '적 전체 피해 12 및 약화 2턴. 카드 2장 드로우.', [d(12), status('weak', 2), draw(2)]]],
   moira: [attack('금서의 잉크', 8), defense('봉인된 서고', 9, 'self'),
     ['금지된 문장', 2, 'enemy', '피해 13. 취약 2턴.', [d(13), status('vulnerable', 2)]],
@@ -102,10 +103,10 @@ export function battleCard(token: string | undefined): Card | undefined {
   const id = token?.split('~', 1)[0]
   return id && Object.hasOwn(cardById, id) ? cardById[id] : undefined
 }
-export const defaultCopies: Record<Slot, number> = { attack: 2, defense: 2, skill1: 1, skill2: 1, skill3: 1 }
-export const limitCopies: Record<Slot, number> = { attack: 3, defense: 3, skill1: 2, skill2: 2, skill3: 1 }
+export const defaultCopies: Record<Slot, number> = { attack: 3, defense: 3, skill1: 2, skill2: 2, skill3: 2 }
+export const limitCopies = defaultCopies
 export const maxParty = 4
-export const maxCardsPerHero = 7
+export const maxCardsPerHero = 12
 export const maxDeck = maxParty * maxCardsPerHero
 export const defaultDeck = (id: HeroId) => cardsByHero[id].flatMap(card => Array<string>(defaultCopies[card.slot as Slot]).fill(card.id))
 

@@ -1,0 +1,138 @@
+.ultimate-cinematic.ultimate-sequence[data-theme=grimoire] { background: #0c0913; }
+.ultimate-sequence[data-theme=grimoire] .sequence-camera { animation-name: grimoire-camera; }
+.ultimate-sequence[data-theme=grimoire] .sequence-backdrop { animation-name: grimoire-stack; }
+.grimoire-effects, .grimoire-ink-edge, .grimoire-plume { position: absolute; inset: 0; }
+.grimoire-book {
+  position: absolute; left: 61%; top: 48%; width: clamp(45px, 29cqh, 250px); aspect-ratio: .78;
+  perspective: 84cqh;
+  transform: translate(-50%,-50%) rotate(-12deg);
+  animation: grimoire-book var(--cutin-length) both;
+}
+.grimoire-cover, .grimoire-page {
+  position: absolute; inset: 0;
+  border-radius: 5% 8% 8% 5%;
+  transform-origin: left center;
+}
+.grimoire-cover {
+  z-index: 2; border: 1px solid #bcb1ce92;
+  background: linear-gradient(90deg, #0f0b13, #252033 13%, #171320 41%, #4d3d5d 99%);
+  box-shadow: inset 0 0 0 .7cqh #0b090f, 0 1.1cqh 2cqh #080510bb;
+  animation: grimoire-cover var(--cutin-length) both;
+}
+.grimoire-cover i {
+  position: absolute; inset: 9%;
+  border: double min(.42cqh, 4px) #a39abda5;
+  background: radial-gradient(ellipse at center, #9684bd68 5%, #3020434d 24%, transparent 35%),
+    conic-gradient(from 45deg, transparent 0deg 40deg, #8978ad52 45deg, transparent 50deg 130deg,
+    #8978ad52 135deg, transparent 140deg 220deg, #8978ad52 225deg, transparent 230deg 310deg, #8978ad52 315deg, transparent 320deg);
+}
+.grimoire-page {
+  inset: 4% 4% 4% calc(6% + var(--page-depth));
+  border: 1px solid #dfd5ed91;
+  background: repeating-linear-gradient(0deg, transparent 0 12%, #8373994b 12.4%, #4a3c60b5 13%, transparent 13.5% 16%),
+    linear-gradient(100deg, #34283f, #a99db7 17%, #dbd1e0b2 48%, #baaccbb3 80%, #6c557fa6);
+  animation: grimoire-pages calc(5870ms - var(--page-delay)) var(--page-delay) both;
+}
+.grimoire-chain {
+  position: absolute; z-index: 3; left: -9%; right: -9%; top: 41%; height: 13%;
+  display: flex; align-items: center; rotate: var(--seal-angle);
+  animation: grimoire-chain var(--cutin-length) both;
+}
+.grimoire-chain i {
+  flex: 1; height: 96%; margin-left: -3%; border-radius: 43%;
+  border: 1px solid #443948; border-top-color: #aba2b2a4;
+  border-bottom-color: #0d0a0f; box-shadow: 0 1px 2px #000a;
+}
+.grimoire-chain i:nth-child(even) { height: 38%; border-top-color: #817586; }
+.grimoire-plume i {
+  position: absolute; left: 61%; top: 45%; width: 54%; height: 45%;
+  transform-origin: 2% 50%;
+  background: radial-gradient(ellipse at 35% 45%, #100a1a 12%, #392044d9 44%, #8d5ca047 61%, transparent 76%);
+  mask-image: radial-gradient(ellipse at 45% 60%, #000 15%, #0009 57%, transparent 74%);
+  animation: grimoire-plume var(--cutin-length) both;
+}
+.grimoire-plume i:nth-child(2) { rotate: 128deg; scale: .78 1.19; }
+.grimoire-plume i:last-child { rotate: -47deg; scale: .91 .74; }
+.grimoire-glyph {
+  position: absolute; left: 54%; top: 41%; width: calc(min(84cqw, 96cqh) * var(--glyph-size)); aspect-ratio: 1;
+  overflow: hidden; border: 1px solid #c4a6db9e; border-radius: 50%;
+  box-shadow: inset 0 0 4cqh #40265e75, 0 0 2.15cqh #9260bd70;
+  animation: grimoire-glyph calc(5800ms - var(--glyph-delay)) var(--glyph-delay) both;
+}
+.grimoire-glyph i {
+  position: absolute; inset: 17%; border: 1px solid #b39ac6a1; rotate: 45deg;
+  background: radial-gradient(ellipse, #3b205348 7%, transparent 36%, #7f49a83f 71%, transparent 72%);
+}
+.grimoire-glyph i:nth-child(2) { inset: 28%; rotate: 0deg; }
+.grimoire-glyph i:last-child { inset: 35%; rotate: 30deg; border-style: double; }
+.grimoire-wave {
+  position: absolute; left: 57%; top: 42%; width: min(101cqw, 113cqh); aspect-ratio: 1.24; border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, transparent 34%, #27133949 43%, transparent 55%,
+    #67488693 64%, #ba96d6b8 67%, #4d28699a 72%, transparent 89%);
+  animation: grimoire-wave var(--cutin-length) both;
+}
+.grimoire-ink-edge {
+  background: radial-gradient(ellipse, transparent 29%, #1d0b2e3d 46%, #160a23cd 73%, #090610f2);
+  backdrop-filter: blur(1.7px) hue-rotate(15deg);
+  mask-image: radial-gradient(ellipse, transparent 29%, #000 85%);
+  animation: grimoire-ink-edge var(--cutin-length) both;
+}
+@keyframes grimoire-camera {
+  0% { transform: translate(-10%, 1%) scale(1.42); }
+  15% { transform: scale(1.055); } 39% { transform: translate(-3%,2%) rotate(-2.7deg) scale(1.09); }
+  56% { transform: translate(3%,-1%) rotate(2.1deg) scale(1.11); }
+  65%, 72% { transform: rotate(-.7deg) scale(1.045); } 100% { transform: none; }
+}
+@keyframes grimoire-stack {
+  from { opacity: .28; filter: brightness(.39) saturate(.57); }
+  21%, 61% { opacity: .83; filter: brightness(.61) saturate(.77); }
+  72% { opacity: .94; filter: brightness(.75) saturate(.83); } to { opacity: .34; filter: brightness(.43); }
+}
+@keyframes grimoire-book {
+  0% { opacity: .85; transform: translate(-50%,-50%) rotate(-12deg) scale(1.35); }
+  15%, 37% { opacity: 1; transform: translate(-50%,-50%) rotate(-14deg) scale(.79); }
+  67% { opacity: 1; transform: translate(-50%,-53%) rotate(-6deg) scale(.94); }
+  91% { opacity: .84; transform: translate(-50%,-50%) rotate(-13deg) scale(.75); }
+  100% { opacity: 0; transform: translate(-50%,-48%) rotate(-13deg) scale(.68); }
+}
+@keyframes grimoire-cover {
+  0%, 18% { transform: rotateY(0deg); } 32%, 82% { transform: rotateY(-151deg); }
+  91%, 100% { transform: rotateY(0deg); }
+}
+@keyframes grimoire-pages {
+  0% { opacity: 0; transform: rotateY(0deg); } 10% { opacity: 1; }
+  30%, 78% { opacity: 1; transform: rotateY(var(--page-turn)); }
+  88%, 100% { opacity: 0; transform: rotateY(0deg); }
+}
+@keyframes grimoire-chain {
+  0%, 12% { opacity: 1; transform: none; }
+  25% { opacity: .62; transform: translateX(var(--chain-slide)) rotate(13deg) scaleX(.68); }
+  35%, 100% { opacity: 0; transform: translateX(var(--chain-slide)) translateY(13cqh) scaleX(.46); }
+}
+@keyframes grimoire-plume {
+  0%, 29% { opacity: 0; transform: scale(.04,.12) rotate(-12deg); }
+  44% { opacity: .94; transform: scale(.83,.87) rotate(4deg); }
+  69% { opacity: .83; transform: scale(1.2,.7) rotate(11deg); }
+  92%, 100% { opacity: 0; transform: scale(.026,.08) rotate(22deg); }
+}
+@keyframes grimoire-glyph {
+  0%, 34% { opacity: 0; transform: translate(-50%,-50%) rotate(var(--glyph-turn)) scale(.28); }
+  54% { opacity: .81; transform: translate(-50%,-50%) rotate(7deg) scale(.92); }
+  68% { opacity: .96; transform: translate(-50%,-50%) perspective(88cqh) rotateY(160deg) rotate(var(--glyph-turn)) scale(1.04); }
+  83% { opacity: .39; } 100% { opacity: 0; transform: translate(-44%,-47%) rotate(70deg) scale(.1); }
+}
+@keyframes grimoire-wave {
+  0%, 62% { opacity: 0; transform: translate(-50%,-50%) scale(.3); }
+  71% { opacity: var(--sequence-strength); }
+  90%, 100% { opacity: 0; transform: translate(-35%,-50%) scale(1.65); }
+}
+@keyframes grimoire-ink-edge {
+  0%, 43% { opacity: 0; } 69% { opacity: .84; } 100% { opacity: 0; }
+}
+.ultimate-return-strike[data-theme=grimoire] > i {
+  background: radial-gradient(ellipse, #2b183b9c 17%, transparent 43%, #c5a0e098 50%, #613b756b 57%, transparent 72%);
+}
+.ultimate-return-strike[data-theme=grimoire] > b {
+  background: repeating-linear-gradient(142deg, transparent 0 15%, #a67dcc85 18%, #442b578c 21%, transparent 25% 38%);
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 70%);
+}

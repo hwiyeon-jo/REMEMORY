@@ -2,12 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { assetUrl } from '../data/assets'
-import { heroes } from '../data/actors'
-import { cardById, maxCardsPerHero, maxDeck } from '../data/cards'
-import { chapters } from '../data/story'
-import { copies, editDeck, maxNicknameLength } from '../game/progress'
+import { chapterFlags, chapters, chapterStarts, story } from '../data/story'
+import { roster } from '../data/roster'
+import { adminAccountId } from '../game/accounts'
+import { maxNicknameLength } from '../game/progress'
 import { useGame } from '../store'
-import { CardFace } from './visuals'
+import { Visual } from './visuals'
+import { AudioSettingsPanel } from './AudioSystem'
+import { gameAudio } from './audioManager'
+
+const chapterCast = [
+  ['sera', 'ian'],
+  ['kain', 'lea', 'adel', 'lucia'],
+  ['noah', 'garen', 'edwin', 'elise', 'moira'],
+  ['vera', 'mia', 'rivea', 'sion', 'sera'],
+  ['erika', 'kain', 'adel', 'lucia'],
+  ['ian', 'lea', 'sera', 'kain', 'erika'],
+] as const
 
 const portalDurationMs = 1290
 
@@ -24,6 +35,7 @@ export function TitleScreen() {
 
   useEffect(() => {
     if (phase !== 'playing') return
+    gameAudio.play('dimension_rift')
     const timer = window.setTimeout(() => setPhase('complete'), portalDurationMs)
     return () => window.clearTimeout(timer)
   }, [phase])
@@ -38,6 +50,7 @@ export function TitleScreen() {
   function start(reducedMotion: boolean) {
     const reduced = reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setPhase(reduced ? 'complete' : 'loading')
+    gameAudio.play('title_reveal')
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -63,10 +76,14 @@ export function TitleScreen() {
   return <section className="start-screen">
     {!stillFailed && <img className="start-art" src={assetUrl('start_still')} alt="" onError={() => setStillFailed(true)} />}
     {stillFailed && <h1 className="start-title">RE:MEMORY</h1>}
-    {phase === 'ready' && <button className="start-hitbox" aria-label="RE:MEMORY 시작" onClick={() => account ? start(save.settings.reducedMotion) : setPhase('account')} />}
+    {phase === 'ready' && <button className="start-hitbox" aria-label="RE:MEMORY 시작" onClick={() => {
+      if (account) start(save.settings.reducedMotion)
+      else setPhase('account')
+    }} />}
     {phase === 'account' && <div className="nickname-overlay">
-      <form className="nickname-form panel" onSubmit={submit}>
-        <div className="actions">
+      <form className="nickname-form account-form" onSubmit={submit}>
+        <header><p>RE:MEMORY</p><h1>{mode === 'login' ? '로그인' : '회원가입'}</h1></header>
+        <div className="account-switch" role="group" aria-label="계정 메뉴">
           <button type="button" disabled={pending} aria-pressed={mode === 'login'} onClick={() => { setMode('login'); setError('') }}>로그인</button>
           <button type="button" disabled={pending} aria-pressed={mode === 'register'} onClick={() => { setMode('register'); setError('') }}>회원가입</button>
         </div>
@@ -79,7 +96,7 @@ export function TitleScreen() {
         {mode === 'register' && <>
           <label htmlFor="start-nickname">닉네임</label>
           <input id="start-nickname" name="nickname" autoComplete="nickname" maxLength={maxNicknameLength}
-            required={!importLegacy || !legacyNickname} placeholder={importLegacy ? legacyNickname : undefined} />
+            required={!importLegacy || !legacyNickname} placeholder="닉네임 입력" />
           {legacyAvailable && <label className="legacy-choice"><input type="checkbox" checked={importLegacy}
             onChange={event => setImportLegacy(event.target.checked)} /> 기존 진행 이어가기</label>}
         </>}
@@ -98,35 +115,8 @@ export function FacilityScreen({ title, pending = false }: { title: string; pend
   </section>
 }
 
-export function DeckScreen() {
-  const { save, deck, battle } = useGame()
-  const [selection, select] = useState<string>()
-  const p = save.progress
-  if (!p) return <section className="panel"><h1>덱 관리</h1><p>새 게임을 시작하면 카드 보관함이 열립니다.</p><Link to="/">타이틀</Link></section>
-  const entries = [...new Set(p.collection)]
-  const current = cardById[selection ?? entries[0]]
-  const inBattle = battle?.result === 'playing'
-  return <section className="panel deck-screen">
-    <div className="battle-heading"><div><p className="eyebrow">카드 보관함</p><h1>덱 관리</h1></div><Link to="/play">게임으로 돌아가기 →</Link></div>
-    <p>현재 덱 <strong>{p.deck.length}</strong>장 · 최대 {maxDeck}장 · 캐릭터당 최대 {maxCardsPerHero}장</p>
-    {inBattle && <p>전투가 끝나면 덱을 편집할 수 있습니다.</p>}
-    <div className="deck-columns">
-      <div><h2>보유 카드</h2><div className="deck-list">{entries.map(id => {
-        return <div key={id}>
-        <button className="deck-entry" aria-pressed={current.id === id} onClick={() => select(id)}>{cardById[id].name}<span>{copies(p.deck, id)} / {copies(p.collection, id)}</span></button>
-        <button aria-label={cardById[id].name + ' 추가'} disabled={inBattle || editDeck(p, id, true) === p} onClick={() => deck(id, true)}>＋</button>
-      </div>})}</div></div>
-      <div><h2>현재 덱</h2><div className="deck-list">{[...new Set(p.deck)].map(id => <div key={id}>
-        <button className="deck-entry" onClick={() => select(id)}>{cardById[id].name}<span>×{copies(p.deck, id)}</span></button>
-        <button aria-label={cardById[id].name + ' 제거'} disabled={inBattle || editDeck(p, id, false) === p} onClick={() => deck(id, false)}>−</button>
-      </div>)}</div></div>
-      <div><h2>카드 상세</h2><div className="card detail"><CardFace card={current} /></div><p>소유자 · {current.ownerId ? heroes[current.ownerId].name : '없음'}</p></div>
-    </div>
-  </section>
-}
-
 export function SettingsScreen() {
-  const { save, settings, reset, logout } = useGame()
+  const { save, settings, reset } = useGame()
   const navigate = useNavigate()
   return <section className="panel narrow">
     <h1>설정</h1>
@@ -134,8 +124,8 @@ export function SettingsScreen() {
       <option value="normal">보통</option><option value="fast">빠르게</option><option value="instant">즉시</option>
     </select></label>
     <label>애니메이션 감소 <input type="checkbox" checked={save.settings.reducedMotion} onChange={event => settings({ reducedMotion: event.target.checked })} /></label>
-    <label>사운드 볼륨 (오디오 연결 예정) <input type="range" min="0" max="100" value={save.settings.volume} onChange={event => settings({ volume: event.target.valueAsNumber })}/><output>{save.settings.volume}%</output></label>
-    <div className="actions"><NicknameReset /><button onClick={() => { logout(); navigate('/', { replace: true }) }}>로그아웃</button>
+    <AudioSettingsPanel />
+    <div className="actions"><NicknameReset />
       <button onClick={() => { if (window.confirm('저장된 진행과 설정을 초기화할까요?')) { reset(); navigate('/') } }}>세이브 초기화</button>
       <Link to={save.progress ? '/home' : '/'}>돌아가기</Link></div>
   </section>
@@ -168,15 +158,62 @@ export function NicknameReset() {
 
 export function ChapterSelectScreen() {
   const p = useGame(state => state.save.progress)
-  return <section className="panel narrow">
-    <p className="eyebrow">네메시스 기록 보관소</p><h1>챕터</h1>
-    <ol className="chapters">{chapters.map((name, index) => {
-      const cleared = index === 0 ? p?.chapter === 1 : index === 1 && p?.flags.clearedChapterOne
-      const current = !!p && index === p.chapter && !cleared
-      const state = cleared ? '완료' : current ? '진행 중' : index === 2 && p?.flags.clearedChapterOne ? '예고 공개 · 개발 예정' : index > 1 ? '잠김 · 개발 예정' : '잠김'
-      return <li key={name}><div><span className="muted">{index ? '챕터 ' + index : '프롤로그'}</span><strong>{name}</strong></div>
-        {current ? <Link to="/play">계속 →</Link> : <span>{state}</span>}</li>
+  const admin = useGame(state => state.account === adminAccountId)
+  const openAdminStory = useGame(state => state.openAdminStory)
+  const gallery = useRef<HTMLOListElement>(null)
+  const moveGallery = (direction: number) => {
+    const list = gallery.current
+    if (!list) return
+    const first = list.children[0]
+    const second = list.children[1]
+    if (!first || !second) return
+    list.scrollBy({ left: direction * (second.getBoundingClientRect().left - first.getBoundingClientRect().left) })
+  }
+  return <section className="chapter-gallery">
+    <header className="chapter-gallery-heading">
+      <Link to="/home">← 메인</Link>
+      <h1>스토리</h1>
+    </header>
+    <ol className="chapter-gallery-track" ref={gallery} aria-label="스토리 챕터">{chapters.map((name, index) => {
+      const [lead, ...companions] = chapterCast[index]
+      const cleared = p?.flags[chapterFlags[index]]
+      const current = !!p && index === p.chapter && p.nodeId !== 'ending'
+      const state = cleared ? '완료' : current ? '진행 중' : '잠김'
+      const entry = p && story[p.nodeId].type === 'battle' ? '/play?intro=1' : '/play'
+      const label = <>
+        <span className="chapter-memory-shard" aria-hidden="true">
+          <Visual id={lead + '_display'} kind="chapter-memory-portrait" baseArt />
+        </span>
+        <span className="chapter-memory-caption">
+          <span>{index ? '챕터 ' + index : '프롤로그'} <span className="chapter-memory-status">{state}</span></span>
+          <strong>{name}</strong>
+          <span className="chapter-memory-cast">
+            <span className="chapter-memory-lead">{roster[lead].name}</span>
+            {companions.map(id => <span key={id} className="chapter-memory-companion" title={roster[id].name}>
+              <Visual id={id + '_thumb'} kind="chapter-memory-companion-art" baseArt />
+              <span>{roster[id].name}</span>
+            </span>)}
+          </span>
+        </span>
+      </>
+      return <li key={name} data-locked={!cleared && !current && !admin}>
+        {current ? <Link className="chapter-memory" to={entry}>{label}</Link>
+          : admin ? <Link className="chapter-memory" to="/play" onClick={() => openAdminStory(chapterStarts[index])}>{label}</Link>
+          : <div className="chapter-memory">{label}</div>}
+        {admin && current && <Link className="chapter-replay" to="/play"
+          onClick={() => openAdminStory(chapterStarts[index])}>다시 보기</Link>}
+      </li>
     })}</ol>
-    {p?.flags.clearedChapterOne && <Link to="/play">챕터 2 예고 다시 보기 →</Link>}
+    <div className="chapter-gallery-controls" role="group" aria-label="챕터 탐색">
+      <button type="button" onClick={() => moveGallery(-1)} aria-label="이전 챕터 목록">←</button>
+      <button type="button" onClick={() => moveGallery(1)} aria-label="다음 챕터 목록">→</button>
+    </div>
+    {p?.flags.clearedChapterFive && p.nodeId === 'ending' && <Link to="/play">엔딩 다시 보기 →</Link>}
+    {admin && <details className="chapter-test-list">
+      <summary>전투 테스트</summary>
+      <ul>{Object.entries(story).map(([id, node]) => node.type === 'battle' && <li key={id}>
+        <Link to="/play" onClick={() => openAdminStory(id)}>{node.title}</Link>
+      </li>)}</ul>
+    </details>}
   </section>
 }

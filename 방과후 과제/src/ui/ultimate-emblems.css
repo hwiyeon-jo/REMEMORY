@@ -1,0 +1,20 @@
+.sequence-emblem {
+  position: absolute;
+  left: 50%; top: 47%;
+  width: min(94cqw, 132cqh);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  animation: sequence-engraving var(--cutin-length) both;
+}
+.ultimate-sequence[data-theme=execution] .sequence-emblem { left: 65%; top: 34%; width: min(65cqw, 96cqh); }
+.ultimate-sequence[data-theme=verdict] .sequence-emblem { left: 50%; top: 34%; width: min(88cqw, 130cqh); }
+.ultimate-sequence:is([data-theme=cranes],[data-theme=bloom]) .sequence-emblem { top: 42%; }
+.ultimate-sequence[data-theme=masquerade] .sequence-emblem { top: 35%; }
+@keyframes sequence-engraving {
+  0%, 14% { opacity: 0; transform: translate(-50%,-50%) scale(.91); }
+  29% { opacity: .26; }
+  54%, 66% { opacity: .58; transform: translate(-50%,-50%) scale(1.015); }
+  84% { opacity: .23; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.08); }
+}

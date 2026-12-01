@@ -1,0 +1,115 @@
+.boss-action-cinematic {
+  position: absolute;
+  z-index: 14;
+  inset: 0;
+  overflow: hidden;
+  background: #090910;
+  isolation: isolate;
+  pointer-events: none;
+  animation: boss-action-fade var(--boss-action-time) linear both;
+}
+.boss-action-camera {
+  position: absolute;
+  inset: 0;
+  animation: boss-action-camera var(--boss-action-time) ease-in-out both;
+}
+.boss-action-cinematic :is(.boss-action-background, .boss-action-fallback) { position: absolute; inset: 0; }
+.boss-action-cinematic .boss-action-fallback { z-index: -1; }
+.boss-action-background span, .boss-action-fallback span, .boss-action-art span { display: none; }
+.boss-action-background img, .boss-action-fallback img { filter: brightness(.62) saturate(.90); }
+.boss-action-actor {
+  position: absolute;
+  inset: 0 0 -4%;
+  animation: boss-actor-strike var(--boss-action-time) cubic-bezier(.3,.15,.24,1) both;
+}
+.boss-action-pose, .boss-action-pose .boss-action-art { position: absolute; inset: 0; }
+.boss-action-pose { opacity: 0; }
+.boss-action-pose img {
+  object-fit: contain;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 .75rem 1.4rem #05050acd);
+}
+.boss-action-pose[data-shot=ready] { animation: boss-pose-ready var(--boss-action-time) steps(1,end) both; }
+.boss-action-pose[data-shot=charge] { animation: boss-pose-charge var(--boss-action-time) steps(1,end) both; }
+.boss-action-pose[data-shot=strike] { animation: boss-pose-strike var(--boss-action-time) steps(1,end) both; }
+.boss-action-pose[data-shot=recover] { animation: boss-pose-recover var(--boss-action-time) steps(1,end) both; }
+.boss-action-sigil, .boss-action-release {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.boss-action-sigil {
+  background: radial-gradient(ellipse at 50% 78%, transparent 0 22%, rgb(var(--boss-action-color) / .49) 23%, transparent 24% 32%, rgb(var(--boss-action-color) / .38) 34%, transparent 36%);
+  animation: boss-sigil-rise var(--boss-action-time) ease-in-out both;
+}
+.boss-action-release {
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 40% 52%, rgb(var(--boss-action-color) / .42), transparent 50%);
+  animation: boss-release-sweep var(--boss-action-time) ease-out both;
+}
+.boss-action-cinematic[data-motif=lockdown] .boss-action-sigil {
+  background: repeating-linear-gradient(90deg, transparent 0 12%, rgb(var(--boss-action-color) / .25) 12.8%, transparent 13.15% 17%);
+  mask-image: radial-gradient(ellipse, #000 24%, transparent 73%);
+}
+.boss-action-cinematic[data-motif=echo] .boss-action-release {
+  background: repeating-radial-gradient(ellipse at 60% 51%, transparent 0 11%, rgb(var(--boss-action-color) / .36) 12%, transparent 14% 20%);
+  mask-image: radial-gradient(ellipse at center, #000 21%, transparent 76%);
+}
+.boss-action-cinematic[data-motif=seal] .boss-action-sigil {
+  background: conic-gradient(from 40deg, transparent, rgb(var(--boss-action-color) / .39), transparent 26%, transparent 52%, rgb(var(--boss-action-color) / .46), transparent 82%);
+  mask-image: radial-gradient(ellipse, #000 18%, transparent 64%);
+}
+.boss-action-cinematic[data-motif=fracture] .boss-action-release {
+  background: linear-gradient(159deg, transparent 38%, rgb(var(--boss-action-color) / .62) 51%, transparent 58%);
+}
+.boss-action-cinematic[data-motif=revelation] .boss-action-release {
+  background: linear-gradient(90deg, transparent 23%, rgb(var(--boss-action-color) / .52) 50%, transparent 77%);
+  mask-image: linear-gradient(#000, transparent 93%);
+}
+.boss-action-cinematic[data-motif=erasure] .boss-action-release {
+  background: linear-gradient(0deg, transparent 38%, rgb(var(--boss-action-color) / .61) 49%, transparent 57%);
+}
+@keyframes boss-action-fade { 0%,100% { opacity: 0; } 7%,92% { opacity: 1; } }
+@keyframes boss-action-camera {
+  0% { transform: translate(var(--boss-camera-x), var(--boss-camera-y)) scale(1.17); }
+  38% { transform: scale(1.045); }
+  65% { transform: translateX(2%) scale(1.10); }
+  72% { transform: translateX(-.65%) scale(1.085); }
+  100% { transform: scale(1.025); }
+}
+@keyframes boss-actor-strike {
+  0% { transform: translateX(2%) scale(.93); }
+  43% { transform: translateX(4%) scale(1.02); }
+  62% { transform: translateX(-7%) scale(1.07); }
+  75% { transform: translateX(-5%) scale(1.04); }
+  100% { transform: translateX(0) scale(.99); }
+}
+@keyframes boss-pose-ready { 0% { opacity: 1; } 18%,100% { opacity: 0; } }
+@keyframes boss-pose-charge { 0%,51% { opacity: 0; } 18% { opacity: 1; } }
+@keyframes boss-pose-strike { 0%,73% { opacity: 0; } 51% { opacity: 1; } }
+@keyframes boss-pose-recover { 0% { opacity: 0; } 73%,100% { opacity: 1; } }
+@keyframes boss-sigil-rise {
+  0%,14% { opacity: 0; scale: .78; } 46% { opacity: .87; } 75%,100% { opacity: 0; scale: 1.17; }
+}
+@keyframes boss-release-sweep {
+  0%,49% { opacity: 0; transform: translateX(14%) scale(.72); }
+  61% { opacity: .9; } 91%,100% { opacity: 0; transform: translateX(-12%) scale(1.2); }
+}
+
+.boss-action-cinematic[data-illustrated=true] .boss-action-actor {
+  inset: 7% 0 4%;
+  transform-origin: 50% 83%;
+}
+
+.boss-action-cinematic[data-illustrated=true] .boss-action-art img {
+  object-fit: contain;
+}
+
+.boss-action-pose[data-frame] {
+  visibility: hidden;
+  animation: boss-frame-window var(--frame-duration) steps(1, end) var(--frame-start);
+}
+@keyframes boss-frame-window {
+  from { visibility: visible; opacity: 1; }
+  to { visibility: hidden; opacity: 0; }
+}

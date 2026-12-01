@@ -1,0 +1,77 @@
+.ian-card-volley {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  --hand-x: min(36cqw, 34.8cqh);
+  --hand-y: 23.1%;
+  --projectile-direction: 1;
+}
+
+.ian-card-volley[data-direction=left] {
+  --hand-x: max(-31cqw, -30cqh);
+  --hand-y: 23.7%;
+  --projectile-direction: -1;
+}
+
+.ian-volley-card {
+  position: absolute;
+  left: calc(50% + var(--hand-x));
+  top: var(--hand-y);
+  width: 0;
+  height: 0;
+  opacity: 0;
+  animation:
+    ian-card-flight var(--throw-duration) cubic-bezier(.2,.65,.3,1) var(--throw-at) forwards,
+    ian-card-converge 560ms cubic-bezier(.44,.05,.8,.48) var(--volley-impact) forwards;
+}
+
+.ian-volley-projectile {
+  position: absolute;
+  width: clamp(4rem, 19cqh, 13rem);
+  max-width: none;
+  transform-origin: 74% 50%;
+  transform: translate(-74%, -50%) scaleX(var(--projectile-direction));
+  filter: drop-shadow(0 0 .6cqh #a92b4475);
+}
+
+@keyframes ian-card-flight {
+  0% { opacity: 0; transform: rotate(var(--throw-aim)) scale(.27); }
+  10% { opacity: .95; }
+  27% { opacity: 1; transform: translate3d(var(--fan-x), var(--fan-y), 0)
+    rotateZ(var(--throw-aim)) scale(var(--card-size)); }
+  78% { opacity: .97; }
+  100% { opacity: .91; transform: translate3d(var(--orbit-x), var(--orbit-y), 0)
+    rotateZ(var(--card-turn)) scale(var(--card-size)); }
+}
+
+@keyframes ian-card-converge {
+  0% { opacity: .91; transform: translate3d(var(--orbit-x), var(--orbit-y), 0)
+    rotateZ(var(--card-turn)) scale(var(--card-size)); }
+  66% { opacity: .81; }
+  100% { opacity: 0; transform: translate3d(var(--gather-x), 22cqh, 0) rotateZ(-35deg) scale(.12); }
+}
+
+.ian-card-volley::after {
+  position: absolute;
+  content: "";
+  left: calc(50% + 8cqw * var(--projectile-direction));
+  top: calc(var(--hand-y) + 22cqh);
+  width: min(34cqh, 42cqw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(.65);
+  opacity: 0;
+  background: radial-gradient(ellipse, #ffb8c657 0%, #af2b5459 18%,
+    transparent 38%, #eb66875e 46%, transparent 58%);
+  animation: ian-memory-afterglow 680ms ease-out calc(var(--volley-impact) + 210ms);
+}
+
+@keyframes ian-memory-afterglow {
+  0% { opacity: 0; }
+  42% { opacity: .83; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.48); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ian-card-volley { display: none; }
+}

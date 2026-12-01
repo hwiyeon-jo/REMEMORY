@@ -1,26 +1,52 @@
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router'
 import { useGame } from './store'
-import { Campaign } from './ui/Campaign'
-import { ChapterSelectScreen, DeckScreen, FacilityScreen, SettingsScreen, TitleScreen } from './ui/Menus'
+import { story } from './data/story'
+import { BattleLeadIn, Campaign } from './ui/Campaign'
+import { ChapterSelectScreen, SettingsScreen, TitleScreen } from './ui/Menus'
+import { DeckScreen } from './ui/Deck'
 import { CharactersScreen, HomeScreen } from './ui/Home'
 import { ProfileScreen } from './ui/Profile'
 import { WeaponsScreen } from './ui/Weapons'
 import { DrawScreen } from './ui/Draw'
 import { EventsScreen } from './ui/Events'
+import { WardrobeScreen } from './ui/Wardrobe'
 import { Visual } from './ui/visuals'
+import { AudioSystem } from './ui/AudioSystem'
 import './style.css'
 import './ui/home.css'
+
+function CampaignRoute() {
+  const { search } = useLocation()
+  const nodeId = useGame(game => game.save.progress?.nodeId)
+  const battle = useGame(game => game.battle)
+  const inEncounter = !!nodeId && story[nodeId].type === 'battle'
+  if (inEncounter && !battle && new URLSearchParams(search).get('intro') === '1') {
+    return <div className="campaign-screen">
+      <Link className="campaign-back" to="/chapters">← 스토리 목록</Link>
+      <BattleLeadIn />
+    </div>
+  }
+  if (inEncounter && !battle) return <Navigate to="/deck" replace />
+  return <div className="campaign-screen">
+    {!inEncounter && (!nodeId || story[nodeId].type !== 'reward') && <Link className="campaign-back" to="/chapters">← 스토리 목록</Link>}
+    <Campaign />
+  </div>
+}
 
 function App() {
   const { account, save, storage } = useGame()
   const location = useLocation()
-  const immersive = ['/', '/home', '/profile', '/characters', '/weapons', '/shop', '/draw', '/events', '/play'].includes(location.pathname)
-  const menuBackdrop = ['/profile', '/characters', '/weapons', '/shop', '/draw', '/events', '/deck', '/settings', '/chapters'].includes(location.pathname)
+  const immersive = ['/', '/home', '/profile', '/characters', '/weapons', '/wardrobe', '/shop', '/draw', '/events', '/play', '/deck', '/chapters'].includes(location.pathname)
+  const menuBackdrop = ['/profile', '/characters', '/weapons', '/wardrobe', '/draw', '/events', '/deck', '/settings', '/chapters'].includes(location.pathname)
+  const roomBackground =
+    location.pathname === '/weapons' ? 'weapon_room_background' :
+    location.pathname === '/draw' ? 'draw_room_background' :
+    location.pathname === '/wardrobe' ? 'wardrobe_room_background' : 'menu_background'
   if (storage === 'loading') return <main className="main"><p role="status">저장 기록을 불러오는 중입니다.</p></main>
   if (!account && location.pathname !== '/') return <Navigate to="/" replace />
   return <div className={menuBackdrop ? 'app menu-backdrop' : 'app'} data-reduced={save.settings.reducedMotion}>
-    {menuBackdrop && <Visual id="menu_background" kind="menu-background" />}
+    {menuBackdrop && <Visual id={roomBackground} kind="menu-background" />}
     {!immersive && <header className="topbar"><Link to="/" className="brand">✦ <span>RE:MEMORY</span></Link>
       <nav aria-label="주 메뉴">
         {save.progress && <NavLink to="/home">메인</NavLink>}
@@ -36,9 +62,10 @@ function App() {
         <Route path="/home" element={<HomeScreen />} />
         <Route path="/profile" element={<ProfileScreen />} />
         <Route path="/characters" element={<CharactersScreen />} />
-        <Route path="/play" element={<div className="campaign-screen"><Link className="campaign-back" to="/home">← 메인</Link><Campaign /></div>} />
+        <Route path="/play" element={<CampaignRoute />} />
         <Route path="/weapons" element={<WeaponsScreen />} />
-        <Route path="/shop" element={<FacilityScreen title="상점" pending />} />
+        <Route path="/wardrobe" element={<WardrobeScreen />} />
+        <Route path="/shop" element={<Navigate to="/wardrobe" replace />} />
         <Route path="/draw" element={<DrawScreen />} />
         <Route path="/events" element={<EventsScreen />} />
         <Route path="/deck" element={<DeckScreen />} />
@@ -50,4 +77,4 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')!).render(<HashRouter><App /></HashRouter>)
+createRoot(document.getElementById('root')!).render(<HashRouter><AudioSystem /><App /></HashRouter>)

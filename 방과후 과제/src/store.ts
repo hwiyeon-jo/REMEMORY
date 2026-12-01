@@ -1,17 +1,17 @@
 import { createSaveDatabase } from './game/saveDatabase'
 import { summon } from './game/summon'
 import type { Banner, SummonCount, SummonResult } from './game/summon'
-import { claimEvent } from './game/events'
+import { claimEvent, claimWelcomeMail } from './game/events'
+import { claimAchievement } from './game/achievements'
 import type { EventId } from './game/events'
 import { create } from 'zustand'
-import { story } from './data/story'
-import { createBattle, endPlayerTurn, playCard } from './game/battle'
-import { advance, defaults, editDeck, editParty, encounterSetup, goTo, isOwned, maxNicknameLength, newProgress, saveVersion, validateHeroSettings } from './game/progress'
-import { accessAccount, activeAccount, canImportLegacy, setActiveAccount } from './game/accounts'
+import { chapterStarts, story } from './data/story'
+import { advanceEnemyTurn, beginEnemyTurn, createBattle, playCard } from './game/battle'
+import { adminProgress, advance, defaults, editDeck, editParty, encounterSetup, finishStoryBattle, goTo, maxNicknameLength, newProgress, promoteHero, saveVersion, setFormation, setWeaponEquipped, skipStory, validateHeroSettings } from './game/progress'
+import { accessAccount, activeAccount, adminAccountId, canImportLegacy, setActiveAccount } from './game/accounts'
 import type { AccountInput } from './game/accounts'
-import type { Progress, Save, Settings } from './game/progress'
+import type { FormationSlots, Progress, Save, Settings } from './game/progress'
 import type { RosterId } from './data/roster'
-import { cardById } from './data/cards'
 import type { Battle, CardSelection } from './game/types'
 
 const emptySave: Save = { version: saveVersion, progress: null, settings: defaults }
@@ -37,14 +37,22 @@ interface Game {
   reset: () => void
   settings: (patch: Partial<Settings>) => void
   advance: (choice?: number) => void
+  skipStory: () => void
   startBattle: () => void
   abandonBattle: () => void
+  openAdminStory: (nodeId: string) => void
   play: (index: number, target?: CardSelection) => void
   endTurn: () => void
-  claim: (id?: string) => void
+  advanceEnemy: () => void
+  claim: () => void
   summon: (banner: Banner, count: SummonCount) => SummonResult[] | undefined
   claimEvent: (id: EventId) => void
+  claimAchievement: (id: string) => void
+  claimWelcomeMail: () => void
   deck: (id: string, add: boolean) => void
+  saveFormation: (slots: FormationSlots) => boolean
+  equipWeapon: (owner: RosterId, equipped: boolean) => void
+  promote: (id: RosterId) => void
   party: (id: RosterId, add: boolean) => void
 }
 
@@ -63,6 +71,17 @@ export const useGame = create<Game>((set, get) => {
   function activate(account: string, loaded: Awaited<ReturnType<typeof database.load>>) {
     ++revision
     set({ ...loaded, account, battle: null })
+    if (account === adminAccountId && !loaded.save.progress) {
+      persist(recordLoginDay({ ...emptySave, progress: adminProgress(), settings: { ...defaults, nickname: '관리자' } }))
+      return
+    }
+    if (account === adminAccountId && loaded.save.progress && !loaded.save.progress.flags.clearedChapterFive) {
+      const admin = adminProgress()
+      const existing = loaded.save.progress
+      const progress = { ...existing, flags: { ...existing.flags, ...admin.flags }, xp: admin.xp }
+      persist(recordLoginDay({ ...loaded.save, progress: existing.nodeId === 'preview' ? goTo(progress, 'ending') : progress }))
+      return
+    }
     if (loaded.save.progress) {
       const dated = recordLoginDay(loaded.save)
       if (dated !== loaded.save) persist(dated)
@@ -80,8 +99,8 @@ export const useGame = create<Game>((set, get) => {
     set({ battle })
     const progress = get().save.progress
     if (!progress || battle.result !== 'victory') return
-    const node = story[progress.nodeId]
-    if (node.type === 'battle') update(goTo({ ...progress, oblivion: battle.oblivion }, node.next))
+    const next = finishStoryBattle(progress, battle.oblivion)
+    if (next !== progress) update(next)
   }
 
   return {
@@ -112,10 +131,14 @@ export const useGame = create<Game>((set, get) => {
     save: emptySave,
     storage: 'loading',
     battle: null,
-    newGame: () => { set({ battle: null }); persist(recordLoginDay({ ...get().save, progress: newProgress() })) },
+    newGame: () => {
+      set({ battle: null })
+      persist(recordLoginDay({ ...get().save, progress: get().account === adminAccountId ? adminProgress() : newProgress() }))
+    },
     reset: () => {
       set({ battle: null })
-      persist({ version: saveVersion, progress: null, settings: { ...defaults, nickname: get().save.settings.nickname } })
+      const { nickname, welcomeMailClaimed } = get().save.settings
+      persist({ version: saveVersion, progress: null, settings: { ...defaults, nickname, welcomeMailClaimed } })
     },
     settings: patch => {
       const { save } = get()
@@ -124,6 +147,12 @@ export const useGame = create<Game>((set, get) => {
     advance: choice => {
       const progress = get().save.progress
       if (progress) update(advance(progress, choice))
+    },
+    skipStory: () => {
+      const { progress } = get().save
+      if (!progress) return
+      const next = skipStory(progress)
+      if (next !== progress) update(next)
     },
     startBattle: () => {
       const { save, battle } = get()
@@ -134,23 +163,36 @@ export const useGame = create<Game>((set, get) => {
       const setup = encounterSetup(p, node)
       if (!setup) return
       persist(save)
-      set({ battle: createBattle(setup.party, node.enemies, setup.deck, p.oblivion, Date.now() >>> 0) })
+      set({ battle: createBattle(setup.party, node.enemies, setup.deck, p.oblivion, Date.now() >>> 0,
+        setup.weapons, p.promotions, setup.balance) })
     },
     abandonBattle: () => set({ battle: null }),
+    openAdminStory: nodeId => {
+      const { account, battle, save } = get()
+      if (account !== adminAccountId || battle?.result === 'playing' || !save.progress ||
+          !Object.hasOwn(story, nodeId) ||
+          (story[nodeId].type !== 'battle' && !chapterStarts.some(start => start === nodeId))) return
+      set({ battle: null })
+      update(goTo(save.progress, nodeId))
+    },
     play: (index, target) => {
       const battle = get().battle
       if (battle?.result === 'playing') resolve(playCard(battle, index, target))
     },
     endTurn: () => {
       const battle = get().battle
-      if (battle?.result === 'playing') resolve(endPlayerTurn(battle))
+      if (battle?.result === 'playing') resolve(beginEnemyTurn(battle))
+    },
+    advanceEnemy: () => {
+      const battle = get().battle
+      if (battle?.result === 'playing' && battle.enemyTurn) resolve(advanceEnemyTurn(battle))
     },
     summon: (banner, count) => {
       const { save, battle } = get()
       if (!save.progress || battle?.result === 'playing') return
       const outcome = summon(save.progress, banner, count)
       if (!outcome) return
-      update(outcome.progress)
+      update(get().account === adminAccountId ? { ...outcome.progress, wallet: save.progress.wallet } : outcome.progress)
       return outcome.results
     },
     claimEvent: id => {
@@ -159,13 +201,23 @@ export const useGame = create<Game>((set, get) => {
       const next = claimEvent(progress, id)
       if (next !== progress) update(next)
     },
-    claim: id => {
+    claimAchievement: id => {
+      const { progress } = get().save
+      if (!progress) return
+      const next = claimAchievement(progress, id)
+      if (next !== progress) update(next)
+    },
+    claimWelcomeMail: () => {
+      const { save } = get()
+      const next = claimWelcomeMail(save)
+      if (next !== save) persist(next)
+    },
+    claim: () => {
       const p = get().save.progress
       if (!p) return
       const node = story[p.nodeId]
-      if (node.type !== 'reward' || (id !== undefined && !node.cards.includes(id))) return
-      if (id && (!cardById[id].ownerId || !isOwned(p, cardById[id].ownerId!))) return
-      update(goTo({ ...p, collection: id ? [...p.collection, id] : p.collection }, node.next))
+      if (node.type !== 'reward') return
+      update(goTo(p, node.next))
       set({ battle: null })
     },
     party: (id, add) => {
@@ -175,6 +227,26 @@ export const useGame = create<Game>((set, get) => {
     deck: (id, add) => {
       const p = get().save.progress
       if (p && get().battle?.result !== 'playing') update(editDeck(p, id, add))
+    },
+    saveFormation: slots => {
+      const { save, battle } = get()
+      if (!save.progress || battle?.result === 'playing') return false
+      const progress = setFormation(save.progress, slots)
+      if (progress === save.progress) return false
+      update(progress)
+      return true
+    },
+    equipWeapon: (owner, equipped) => {
+      const { save, battle } = get()
+      if (!save.progress || battle?.result === 'playing') return
+      const next = setWeaponEquipped(save.progress, owner, equipped)
+      if (next !== save.progress) update(next)
+    },
+    promote: id => {
+      const { account, save, battle } = get()
+      if (!account || !save.progress || battle?.result === 'playing') return
+      const next = promoteHero(save.progress, id, account === adminAccountId)
+      if (next !== save.progress) update(next)
     },
   }
 })

@@ -1,0 +1,1271 @@
+[
+  {
+    "file": "ambience/intro_bell.wav",
+    "originalName": "Audio/bong_001.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "ambience/title_reveal.wav",
+    "originalName": "Audio/glass_003.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "ui/start_click.wav",
+    "originalName": "OGG/bookFlip2.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "Soft, filtered page turn; PCM WAV."
+  },
+  {
+    "file": "ui/ui_hover.wav",
+    "originalName": "OGG/bookFlip2.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "Soft, filtered page turn; PCM WAV."
+  },
+  {
+    "file": "ui/ui_click.wav",
+    "originalName": "OGG/bookPlace3.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "Single muted 90 ms touch. Trimmed, pitch adjusted and band filtered; PCM WAV."
+  },
+  {
+    "file": "ui/menu_open.wav",
+    "originalName": "Audio/open_002.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "ui/menu_close.wav",
+    "originalName": "Audio/close_002.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_start.wav",
+    "originalName": "Audio/confirmation_002.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_portal.wav",
+    "originalName": "Audio/glass_005.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_sr.wav",
+    "originalName": "Audio/confirmation_003.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_pickup.wav",
+    "originalName": "Audio/glass_004.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_duplicate.wav",
+    "originalName": "Audio/back_002.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "character/character_select.wav",
+    "originalName": "Audio/select_003.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "character/party_assign.wav",
+    "originalName": "Audio/drop_001.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/card_select.wav",
+    "originalName": "OGG/bookFlip1.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "Soft, filtered page turn; PCM WAV."
+  },
+  {
+    "file": "battle/turn_start.wav",
+    "originalName": "Audio/tick_004.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/shield_cast.wav",
+    "originalName": "Audio/glass_002.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/heal_cast.wav",
+    "originalName": "Audio/confirmation_004.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/oblivion_rise.wav",
+    "originalName": "Audio/glitch_002.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_card_flip.wav",
+    "originalName": "OGG/bookFlip2.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_r.wav",
+    "originalName": "OGG/handleCoins.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "equipment/equipment_equip.wav",
+    "originalName": "OGG/metalLatch.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "equipment/equipment_unequip.wav",
+    "originalName": "OGG/metalClick.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "equipment/weapon_obtain.wav",
+    "originalName": "OGG/drawKnife1.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/card_draw.mp3",
+    "originalName": "카드 드로우.mp3",
+    "url": "user-supplied:Sound/카드 드로우.mp3",
+    "creator": "사용자 제공 (원 제작자 미기재)",
+    "license": "사용자 제공 및 프로젝트 사용 요청",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "battle/card_play.wav",
+    "originalName": "OGG/bookPlace2.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/attack_hit.wav",
+    "originalName": "OGG/chop.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/bleed_apply.wav",
+    "originalName": "OGG/knifeSlice2.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "gacha/gacha_ssr.wav",
+    "originalName": "OGG/jingles_STEEL/jingles_STEEL06.ogg",
+    "url": "https://opengameart.org/content/85-short-music-jingles",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "character/level_up.wav",
+    "originalName": "OGG/jingles_STEEL/jingles_STEEL03.ogg",
+    "url": "https://opengameart.org/content/85-short-music-jingles",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/ultimate_cast.wav",
+    "originalName": "OGG/jingles_HIT/jingles_HIT12.ogg",
+    "url": "https://opengameart.org/content/85-short-music-jingles",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/battle_win.wav",
+    "originalName": "OGG/jingles_STEEL/jingles_STEEL11.ogg",
+    "url": "https://opengameart.org/content/85-short-music-jingles",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "battle/battle_lose.wav",
+    "originalName": "OGG/jingles_HIT/jingles_HIT15.ogg",
+    "url": "https://opengameart.org/content/85-short-music-jingles",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "High shelf, low-pass, peak reduction, and short fades; PCM WAV."
+  },
+  {
+    "file": "bgm/title.ogg",
+    "originalName": "Heavenly Loop.ogg",
+    "url": "https://opengameart.org/content/heavenly-loop",
+    "creator": "isaiah658",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "bgm/home.wav",
+    "originalName": "Underwater-Ambient-Pad-isaiah658.ogg",
+    "url": "https://opengameart.org/content/underwater-ambient-pad",
+    "creator": "isaiah658",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "Low-pass filter and 1.2-second circular seam crossfade; PCM WAV."
+  },
+  {
+    "file": "bgm/summon.ogg",
+    "originalName": "dark_cavern_ambient_002.ogg",
+    "url": "https://opengameart.org/content/dark-cavern-ambient",
+    "creator": "Paul Wortmann",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "bgm/story.ogg",
+    "originalName": "freezer.ogg",
+    "url": "https://opengameart.org/content/abandoned-passages-horror-ambience-loop",
+    "creator": "congusbongus",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "bgm/battle.ogg",
+    "originalName": "dungeon002.ogg",
+    "url": "https://opengameart.org/content/dungeon-ambience",
+    "creator": "yd",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "bgm/boss.ogg",
+    "originalName": "great_labyrinth_bpm160.ogg",
+    "url": "https://opengameart.org/content/great-labyrinthorchestral-dungeon-music",
+    "creator": "MintoDog",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "bgm/ending.ogg",
+    "originalName": "Project Utopia.ogg",
+    "url": "https://opengameart.org/content/project-utopia-seamless-loop",
+    "creator": "congusbongus",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "ambience/dimension_rift.wav",
+    "originalName": "Audio/bong_001.ogg + Audio/glass_003.ogg + Audio/glass_005.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21",
+    "processing": "Pitched, layered and low-pass filtered glass and resonant samples; PCM WAV. Extended to 1.29 seconds with a second crack layer and a tapered tail."
+  },
+  {
+    "file": "battle/ultimate_watch_tick.wav",
+    "originalName": "RE:MEMORY 회중시계 초침",
+    "url": "local:public/assets/audio/battle/ultimate_watch_tick.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-24",
+    "processing": "Original synthesized transient; no external asset."
+  },
+  {
+    "file": "battle/ultimate_chorus.wav",
+    "originalName": "RE:MEMORY 죽은 자의 합창 공명",
+    "url": "local:public/assets/audio/battle/ultimate_chorus.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-24",
+    "processing": "Original layered synthesized resonance; no external asset."
+  },
+  {
+    "file": "battle/ultimate_execution_brass.wav",
+    "originalName": "RE:MEMORY 최후의 집행 황동 공명",
+    "url": "local:public/assets/audio/battle/ultimate_execution_brass.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-24",
+    "processing": "Original low metallic synthesis."
+  },
+  {
+    "file": "bgm/story_fog.ogg",
+    "originalName": "whispers_in_the_fog.ogg",
+    "url": "https://opengameart.org/content/whispers-in-the-fog",
+    "creator": "Ruhinre",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "ambience/story_door.ogg",
+    "originalName": "OGG/creak1.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "ambience/story_page.ogg",
+    "originalName": "OGG/bookOpen.ogg",
+    "url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "ambience/story_bell.ogg",
+    "originalName": "Audio/bong_001.ogg",
+    "url": "https://opengameart.org/content/interface-sounds",
+    "creator": "Kenney",
+    "license": "CC0 1.0",
+    "attributionRequired": false,
+    "downloaded": "2026-11-21"
+  },
+  {
+    "file": "battle/skill_ian_skill1.wav",
+    "originalName": "RE:MEMORY ian_skill1",
+    "url": "local:public/assets/audio/battle/skill_ian_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_ian_skill2.wav",
+    "originalName": "RE:MEMORY ian_skill2",
+    "url": "local:public/assets/audio/battle/skill_ian_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_ian_skill3.wav",
+    "originalName": "RE:MEMORY ian_skill3",
+    "url": "local:public/assets/audio/battle/skill_ian_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lea_skill1.wav",
+    "originalName": "RE:MEMORY lea_skill1",
+    "url": "local:public/assets/audio/battle/skill_lea_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lea_skill2.wav",
+    "originalName": "RE:MEMORY lea_skill2",
+    "url": "local:public/assets/audio/battle/skill_lea_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lea_skill3.wav",
+    "originalName": "RE:MEMORY lea_skill3",
+    "url": "local:public/assets/audio/battle/skill_lea_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_noah_skill1.wav",
+    "originalName": "RE:MEMORY noah_skill1",
+    "url": "local:public/assets/audio/battle/skill_noah_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_noah_skill2.wav",
+    "originalName": "RE:MEMORY noah_skill2",
+    "url": "local:public/assets/audio/battle/skill_noah_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_noah_skill3.wav",
+    "originalName": "RE:MEMORY noah_skill3",
+    "url": "local:public/assets/audio/battle/skill_noah_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_vera_skill1.wav",
+    "originalName": "RE:MEMORY vera_skill1",
+    "url": "local:public/assets/audio/battle/skill_vera_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_vera_skill2.wav",
+    "originalName": "RE:MEMORY vera_skill2",
+    "url": "local:public/assets/audio/battle/skill_vera_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_vera_skill3.wav",
+    "originalName": "RE:MEMORY vera_skill3",
+    "url": "local:public/assets/audio/battle/skill_vera_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sera_skill1.wav",
+    "originalName": "RE:MEMORY sera_skill1",
+    "url": "local:public/assets/audio/battle/skill_sera_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sera_skill2.wav",
+    "originalName": "RE:MEMORY sera_skill2",
+    "url": "local:public/assets/audio/battle/skill_sera_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sera_skill3.wav",
+    "originalName": "RE:MEMORY sera_skill3",
+    "url": "local:public/assets/audio/battle/skill_sera_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_elise_skill1.wav",
+    "originalName": "RE:MEMORY elise_skill1",
+    "url": "local:public/assets/audio/battle/skill_elise_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_elise_skill2.wav",
+    "originalName": "RE:MEMORY elise_skill2",
+    "url": "local:public/assets/audio/battle/skill_elise_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_elise_skill3.wav",
+    "originalName": "RE:MEMORY elise_skill3",
+    "url": "local:public/assets/audio/battle/skill_elise_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_edwin_skill1.wav",
+    "originalName": "RE:MEMORY edwin_skill1",
+    "url": "local:public/assets/audio/battle/skill_edwin_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_edwin_skill2.wav",
+    "originalName": "RE:MEMORY edwin_skill2",
+    "url": "local:public/assets/audio/battle/skill_edwin_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_edwin_skill3.wav",
+    "originalName": "RE:MEMORY edwin_skill3",
+    "url": "local:public/assets/audio/battle/skill_edwin_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_mia_skill1.wav",
+    "originalName": "RE:MEMORY mia_skill1",
+    "url": "local:public/assets/audio/battle/skill_mia_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_mia_skill2.wav",
+    "originalName": "RE:MEMORY mia_skill2",
+    "url": "local:public/assets/audio/battle/skill_mia_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_mia_skill3.wav",
+    "originalName": "RE:MEMORY mia_skill3",
+    "url": "local:public/assets/audio/battle/skill_mia_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_kain_skill1.wav",
+    "originalName": "RE:MEMORY kain_skill1",
+    "url": "local:public/assets/audio/battle/skill_kain_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_kain_skill2.wav",
+    "originalName": "RE:MEMORY kain_skill2",
+    "url": "local:public/assets/audio/battle/skill_kain_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_kain_skill3.wav",
+    "originalName": "RE:MEMORY kain_skill3",
+    "url": "local:public/assets/audio/battle/skill_kain_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_adel_skill1.wav",
+    "originalName": "RE:MEMORY adel_skill1",
+    "url": "local:public/assets/audio/battle/skill_adel_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_adel_skill2.wav",
+    "originalName": "RE:MEMORY adel_skill2",
+    "url": "local:public/assets/audio/battle/skill_adel_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_adel_skill3.wav",
+    "originalName": "RE:MEMORY adel_skill3",
+    "url": "local:public/assets/audio/battle/skill_adel_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_garen_skill1.wav",
+    "originalName": "RE:MEMORY garen_skill1",
+    "url": "local:public/assets/audio/battle/skill_garen_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_garen_skill2.wav",
+    "originalName": "RE:MEMORY garen_skill2",
+    "url": "local:public/assets/audio/battle/skill_garen_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_garen_skill3.wav",
+    "originalName": "RE:MEMORY garen_skill3",
+    "url": "local:public/assets/audio/battle/skill_garen_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_rivea_skill1.wav",
+    "originalName": "RE:MEMORY rivea_skill1",
+    "url": "local:public/assets/audio/battle/skill_rivea_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_rivea_skill2.wav",
+    "originalName": "RE:MEMORY rivea_skill2",
+    "url": "local:public/assets/audio/battle/skill_rivea_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_rivea_skill3.wav",
+    "originalName": "RE:MEMORY rivea_skill3",
+    "url": "local:public/assets/audio/battle/skill_rivea_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lucia_skill1.wav",
+    "originalName": "RE:MEMORY lucia_skill1",
+    "url": "local:public/assets/audio/battle/skill_lucia_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lucia_skill2.wav",
+    "originalName": "RE:MEMORY lucia_skill2",
+    "url": "local:public/assets/audio/battle/skill_lucia_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lucia_skill3.wav",
+    "originalName": "RE:MEMORY lucia_skill3",
+    "url": "local:public/assets/audio/battle/skill_lucia_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_moira_skill1.wav",
+    "originalName": "RE:MEMORY moira_skill1",
+    "url": "local:public/assets/audio/battle/skill_moira_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_moira_skill2.wav",
+    "originalName": "RE:MEMORY moira_skill2",
+    "url": "local:public/assets/audio/battle/skill_moira_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_moira_skill3.wav",
+    "originalName": "RE:MEMORY moira_skill3",
+    "url": "local:public/assets/audio/battle/skill_moira_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sion_skill1.wav",
+    "originalName": "RE:MEMORY sion_skill1",
+    "url": "local:public/assets/audio/battle/skill_sion_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sion_skill2.wav",
+    "originalName": "RE:MEMORY sion_skill2",
+    "url": "local:public/assets/audio/battle/skill_sion_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sion_skill3.wav",
+    "originalName": "RE:MEMORY sion_skill3",
+    "url": "local:public/assets/audio/battle/skill_sion_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_erika_skill1.wav",
+    "originalName": "RE:MEMORY erika_skill1",
+    "url": "local:public/assets/audio/battle/skill_erika_skill1.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_erika_skill2.wav",
+    "originalName": "RE:MEMORY erika_skill2",
+    "url": "local:public/assets/audio/battle/skill_erika_skill2.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_erika_skill3.wav",
+    "originalName": "RE:MEMORY erika_skill3",
+    "url": "local:public/assets/audio/battle/skill_erika_skill3.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_ian_attack.wav",
+    "originalName": "RE:MEMORY ian_attack",
+    "url": "local:public/assets/audio/battle/skill_ian_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_ian_defense.wav",
+    "originalName": "RE:MEMORY ian_defense",
+    "url": "local:public/assets/audio/battle/skill_ian_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lea_attack.wav",
+    "originalName": "RE:MEMORY lea_attack",
+    "url": "local:public/assets/audio/battle/skill_lea_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lea_defense.wav",
+    "originalName": "RE:MEMORY lea_defense",
+    "url": "local:public/assets/audio/battle/skill_lea_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_noah_attack.wav",
+    "originalName": "RE:MEMORY noah_attack",
+    "url": "local:public/assets/audio/battle/skill_noah_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_noah_defense.wav",
+    "originalName": "RE:MEMORY noah_defense",
+    "url": "local:public/assets/audio/battle/skill_noah_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_vera_attack.wav",
+    "originalName": "RE:MEMORY vera_attack",
+    "url": "local:public/assets/audio/battle/skill_vera_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_vera_defense.wav",
+    "originalName": "RE:MEMORY vera_defense",
+    "url": "local:public/assets/audio/battle/skill_vera_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sera_attack.wav",
+    "originalName": "RE:MEMORY sera_attack",
+    "url": "local:public/assets/audio/battle/skill_sera_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sera_defense.wav",
+    "originalName": "RE:MEMORY sera_defense",
+    "url": "local:public/assets/audio/battle/skill_sera_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_elise_attack.wav",
+    "originalName": "RE:MEMORY elise_attack",
+    "url": "local:public/assets/audio/battle/skill_elise_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_elise_defense.wav",
+    "originalName": "RE:MEMORY elise_defense",
+    "url": "local:public/assets/audio/battle/skill_elise_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_edwin_attack.wav",
+    "originalName": "RE:MEMORY edwin_attack",
+    "url": "local:public/assets/audio/battle/skill_edwin_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_edwin_defense.wav",
+    "originalName": "RE:MEMORY edwin_defense",
+    "url": "local:public/assets/audio/battle/skill_edwin_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_mia_attack.wav",
+    "originalName": "RE:MEMORY mia_attack",
+    "url": "local:public/assets/audio/battle/skill_mia_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_mia_defense.wav",
+    "originalName": "RE:MEMORY mia_defense",
+    "url": "local:public/assets/audio/battle/skill_mia_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_kain_attack.wav",
+    "originalName": "RE:MEMORY kain_attack",
+    "url": "local:public/assets/audio/battle/skill_kain_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_kain_defense.wav",
+    "originalName": "RE:MEMORY kain_defense",
+    "url": "local:public/assets/audio/battle/skill_kain_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_adel_attack.wav",
+    "originalName": "RE:MEMORY adel_attack",
+    "url": "local:public/assets/audio/battle/skill_adel_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_adel_defense.wav",
+    "originalName": "RE:MEMORY adel_defense",
+    "url": "local:public/assets/audio/battle/skill_adel_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_garen_attack.wav",
+    "originalName": "RE:MEMORY garen_attack",
+    "url": "local:public/assets/audio/battle/skill_garen_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_garen_defense.wav",
+    "originalName": "RE:MEMORY garen_defense",
+    "url": "local:public/assets/audio/battle/skill_garen_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_rivea_attack.wav",
+    "originalName": "RE:MEMORY rivea_attack",
+    "url": "local:public/assets/audio/battle/skill_rivea_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_rivea_defense.wav",
+    "originalName": "RE:MEMORY rivea_defense",
+    "url": "local:public/assets/audio/battle/skill_rivea_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lucia_attack.wav",
+    "originalName": "RE:MEMORY lucia_attack",
+    "url": "local:public/assets/audio/battle/skill_lucia_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_lucia_defense.wav",
+    "originalName": "RE:MEMORY lucia_defense",
+    "url": "local:public/assets/audio/battle/skill_lucia_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_moira_attack.wav",
+    "originalName": "RE:MEMORY moira_attack",
+    "url": "local:public/assets/audio/battle/skill_moira_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_moira_defense.wav",
+    "originalName": "RE:MEMORY moira_defense",
+    "url": "local:public/assets/audio/battle/skill_moira_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sion_attack.wav",
+    "originalName": "RE:MEMORY sion_attack",
+    "url": "local:public/assets/audio/battle/skill_sion_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_sion_defense.wav",
+    "originalName": "RE:MEMORY sion_defense",
+    "url": "local:public/assets/audio/battle/skill_sion_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_erika_attack.wav",
+    "originalName": "RE:MEMORY erika_attack",
+    "url": "local:public/assets/audio/battle/skill_erika_attack.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  },
+  {
+    "file": "battle/skill_erika_defense.wav",
+    "originalName": "RE:MEMORY erika_defense",
+    "url": "local:public/assets/audio/battle/skill_erika_defense.wav",
+    "creator": "RE:MEMORY project",
+    "license": "Original project audio",
+    "attributionRequired": false,
+    "downloaded": "2026-11-25",
+    "processing": "Original procedural sound design from the card prompt; filtered noise, modal resonance and aligned transient layers. No external sample."
+  }
+]

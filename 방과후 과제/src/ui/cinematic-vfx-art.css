@@ -1,0 +1,118 @@
+.cinematic-motif-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  container-type: size;
+  z-index: 1;
+}
+
+/* The painted silhouettes mask effects through normal alpha compositing. */
+.sequence-camera > .sequence-actor,
+.boss-action-camera > .boss-action-actor {
+  z-index: 2;
+}
+
+.sequence-camera > .sequence-backdrop,
+.boss-action-camera > .boss-action-background {
+  z-index: 0;
+}
+
+.cinematic-motif-source {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.cinematic-motif {
+  position: absolute;
+  left: var(--motif-origin-x);
+  top: var(--motif-origin-y);
+  width: min(24cqh, 27cqw);
+  aspect-ratio: 1;
+  opacity: 0;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform-origin: center;
+  filter: drop-shadow(0 0 .7cqh #fff2);
+  animation: cinematic-motif-travel var(--motif-time) cubic-bezier(.2,.58,.28,1) var(--motif-delay);
+}
+
+.cinematic-motif-layer[data-motion=rise] .cinematic-motif { animation-name: cinematic-motif-rise; }
+.cinematic-motif-layer[data-motion=fall] .cinematic-motif { animation-name: cinematic-motif-fall; }
+.cinematic-motif-layer[data-motion=sweep] .cinematic-motif { animation-name: cinematic-motif-sweep; }
+.cinematic-motif-layer .cinematic-motif[data-impact] { animation-name: cinematic-motif-impact; }
+
+@keyframes cinematic-motif-travel {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--motif-start-x)), calc(-50% + var(--motif-start-y))) scale(.44) rotate(-22deg); }
+  14% { opacity: var(--motif-opacity); }
+  76% { opacity: var(--motif-opacity); transform: translate(calc(-50% + var(--motif-x)), calc(-50% + var(--motif-y))) scale(var(--motif-size)) rotate(var(--motif-turn)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--motif-x) * 1.12), calc(-50% + var(--motif-y) * 1.12)) scale(.7) rotate(calc(var(--motif-turn) + 11deg)); }
+}
+
+@keyframes cinematic-motif-rise {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--motif-start-x)), calc(-50% + var(--motif-start-y))) scale(.45); }
+  14% { opacity: var(--motif-opacity); }
+  70% { opacity: var(--motif-opacity); transform: translate(calc(-50% + var(--motif-x)), calc(-50% + var(--motif-y) + 4cqh)) scale(var(--motif-size)) rotate(var(--motif-turn)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--motif-x)), calc(-65% + var(--motif-y))) scale(var(--motif-size)) rotate(var(--motif-turn)); }
+}
+
+@keyframes cinematic-motif-fall {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--motif-x)), calc(-50% - 15cqh)) scale(.48); }
+  19% { opacity: var(--motif-opacity); }
+  65% { opacity: var(--motif-opacity); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--motif-x)), calc(-50% + var(--motif-y) + 12cqh)) scale(var(--motif-size)); }
+}
+
+@keyframes cinematic-motif-sweep {
+  0% { opacity: 0; transform: translate(calc(-50% - 13cqw), calc(-50% + var(--motif-y) * .6)) scale(.42); }
+  16% { opacity: var(--motif-opacity); }
+  62% { opacity: var(--motif-opacity); transform: translate(calc(-50% + var(--motif-x)), calc(-50% + var(--motif-y))) scale(var(--motif-size)) rotate(var(--motif-turn)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--motif-x) + 20cqw), calc(-50% + var(--motif-y) - 2cqh)) scale(.76); }
+}
+
+@keyframes cinematic-motif-impact {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--motif-start-x)), calc(-50% + var(--motif-start-y))) scale(.38); }
+  14% { opacity: var(--motif-opacity); }
+  68% { opacity: var(--motif-opacity); transform: translate(calc(-50% + var(--motif-x) * .83), calc(-50% + var(--motif-y) * .83)) scale(var(--motif-size)) rotate(var(--motif-turn)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--motif-x)), calc(-50% + var(--motif-y))) scale(var(--motif-size)) rotate(calc(var(--motif-turn) + 9deg)); }
+}
+
+.cinematic-motif[data-lead] {
+  filter: drop-shadow(0 0 1.35cqh #fffd);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-motif { animation: none; }
+}
+
+.cinematic-motif-layer[data-motion=sweep] .cinematic-motif[data-focused][data-impact] {
+  animation-name: cinematic-motif-sweep;
+}
+.cinematic-motif-layer[data-motion=fall] .cinematic-motif[data-focused][data-impact] {
+  animation-name: cinematic-motif-fall;
+}
+.cinematic-motif[data-ambient] {
+  width: min(12cqh, 16cqw);
+  background-image: radial-gradient(ellipse, color-mix(in srgb, var(--cutin-ink, #f4c5a5) 60%, transparent), transparent 67%);
+}
+.cinematic-motif-impact-light {
+  position: absolute;
+  left: 65%;
+  top: 57%;
+  width: min(30cqh, 36cqw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(.65);
+  opacity: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cutin-ink, #f4c5a5) 70%, transparent), transparent 66%);
+  animation: cinematic-impact-light 440ms ease-out var(--motif-impact-at);
+}
+@keyframes cinematic-impact-light {
+  0% { opacity: 0; }
+  26% { opacity: .8; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-motif-impact-light { animation: none; }
+}

@@ -1,0 +1,50 @@
+/* All 256 px full-body sheets are aligned to row 237; contain keeps the same ratio at any viewport. */
+.ultimate-cinematic.ultimate-sequence { --pose-ground: calc(50% + min(50cqw, 50cqh) * .852); }
+.chorus-floor, .bloom-sanctuary-ring, .suture-seal[data-floor=true], .verdict-mark, .verdict-wave {
+  top: var(--pose-ground);
+}
+.lullaby-water {
+  inset: calc(var(--pose-ground) - 13cqh) 12% auto;
+  height: 26cqh;
+}
+.oath-ground { inset: calc(var(--pose-ground) - 20cqh) -10% 0; }
+
+.verdict-scales { filter: drop-shadow(0 0 2cqh #bf8b546e); }
+.verdict-pillar {
+  background: linear-gradient(90deg, #402719, #89603c 19%, #efce9d 44%, #ba8b59 49%, #4d301e 73%, #a57850);
+}
+.verdict-pillar i { position: absolute; inset: 8% 28%; border: 1px solid #eec39477; }
+.verdict-balance {
+  border-top: 0;
+  background: linear-gradient(180deg, #ecc697c1 0%, #8f633e 2%, #c69965aa 3%, transparent 4%);
+}
+.verdict-balance i:nth-of-type(2) { right: -17.5%; }
+.verdict-balance i {
+  background: repeating-linear-gradient(73deg, transparent 0 47%, #dbba8d9f 48%, #8b5a36 49%, transparent 50% 100%),
+    repeating-linear-gradient(-73deg, transparent 0 47%, #dbba8d9f 48%, #8b5a36 49%, transparent 50% 100%);
+}
+.verdict-balance i::after {
+  border-top: 1px solid #f0ca9a;
+  box-shadow: inset 0 .38cqh .25cqh #e9b77791;
+  background: linear-gradient(118deg, #4a2c20, #b082545e 24%, #efc58acb 43%, #85613f 62%, #d9ab789d 86%, #55331e);
+}
+.verdict-pivot {
+  position: absolute; left: 50%; top: -12%; width: 11%; aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; border: 1px solid #dfb278;
+  background: radial-gradient(circle, #f2d094a9 9%, #795234 21%, #c49a69 34%, #3f291c 56%, #94633f 76%);
+}
+.verdict-column { height: calc(var(--pose-ground) + 15%); bottom: auto; }
+.verdict-column i, .execution-beam::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(98deg, transparent 0 8%, #fff0be15 9%, #fff5cf98 10%, transparent 11% 19%);
+  mask-image: linear-gradient(90deg, transparent 13%, #000 44%, #000 58%, transparent 88%);
+}
+.execution-beam::after {
+  background: repeating-linear-gradient(179deg, transparent 0 14%, #ffe3ca4d 17%, transparent 22% 30%);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 78%, transparent);
+}
+.mirror-ray {
+  background: linear-gradient(90deg, #ffe5e5, #e97693bb 14%, #ac244c96 39%, #e57592c2 81%, #ffdfeb);
+  box-shadow: 0 0 .6cqh #f6a6bc9c, 0 0 1.45cqh #bd2d5c8a;
+}
+.suture-column { bottom: calc(100% - var(--pose-ground)); box-shadow: inset 0 0 2.1cqh #effbe664; }

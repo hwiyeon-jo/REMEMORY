@@ -1,0 +1,104 @@
+.ultimate-cinematic.ultimate-sequence[data-theme=suture] { background: #0b171b; }
+.ultimate-sequence[data-theme=suture] .sequence-camera { animation-name: suture-camera; }
+.ultimate-sequence[data-theme=suture] .sequence-backdrop { animation-name: suture-background; }
+.suture-effects { position: absolute; inset: 0; }
+.suture-wrist {
+  position: absolute; left: 52%; top: 38%; width: 13cqh; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, #f2fffab0 5%, transparent 24%, #c8f7fd8c 29%, transparent 35%);
+  animation: suture-wrist var(--cutin-length) both;
+}
+.suture-seal {
+  position: absolute; top: 26%; left: 50%; width: min(60cqw, 60cqh); aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid #e9e0b690; box-shadow: inset 0 0 2.8cqh #b5eed84c;
+  background: radial-gradient(circle, transparent 46%, #d6efda64 47%, transparent 50%,
+    #d8ede03b 65%, #e4efd659 67%, transparent 68%);
+  animation: suture-ceiling var(--cutin-length) both;
+}
+.suture-seal[data-floor=true] { top: 81%; width: min(78cqw, 108cqh); animation-name: suture-floor; }
+.suture-seal i { position: absolute; inset: 0; }
+.suture-seal i::before {
+  content: ""; position: absolute; left: 49%; top: 3%; width: 2%; height: 12%;
+  background: linear-gradient(#f4e0a6, #caf4e2a0); clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+.suture-column {
+  position: absolute; left: var(--column-x); bottom: 21%; width: calc(min(8cqw, 10cqh) * var(--column-scale)); height: 68%;
+  transform-origin: bottom center;
+  clip-path: polygon(31% 100%, 4% 6%, 38% 0, 65% 0, 96% 7%, 70% 100%);
+  background: linear-gradient(90deg, transparent, #a4dbd23a, #c8f0ebad, #f0ffefcb, #acf1e292, transparent),
+    linear-gradient(0deg, #d9f0b837, transparent);
+  animation: suture-column calc(5750ms - var(--column-delay)) var(--column-delay) both;
+}
+.suture-thread {
+  position: absolute; top: var(--thread-y); left: 50%; width: 62%; height: 7%;
+  border-top: 1px dashed #d7f3e0b5; border-radius: 48%;
+  box-shadow: 0 -.55cqh 1cqh #96e6d033;
+  animation: suture-thread var(--cutin-length) both;
+}
+.suture-rain {
+  position: absolute; inset: 14% 4% 9%;
+  background: repeating-linear-gradient(102deg, transparent 0 8%, #e7fff48c 8.28%, transparent 8.7% 11%),
+    repeating-linear-gradient(96deg, transparent 0 13%, #abefde56 13.2%, transparent 13.65% 17%);
+  mask-image: radial-gradient(ellipse, #000 20%, #0008 48%, transparent 71%);
+  animation: suture-rain var(--cutin-length) both;
+}
+.suture-mote {
+  position: absolute; left: var(--mote-x); top: var(--mote-y); width: .85cqh; aspect-ratio: 1;
+  background: #e9efd0; border-radius: 50%; box-shadow: 0 0 1cqh #aff7e9;
+  animation: suture-mote calc(5800ms - var(--mote-delay)) var(--mote-delay) ease-out both;
+}
+@keyframes suture-camera {
+  0% { transform: translate(-3%, -2%) scale(1.3); }
+  14% { transform: scale(1.08); }
+  31% { transform: translateY(-2%) scale(1.04); }
+  56%, 68% { transform: translateY(5%) scale(1.04); }
+  100% { transform: none; }
+}
+@keyframes suture-background {
+  from { opacity: .27; filter: brightness(.4) saturate(.75); }
+  35%, 60% { opacity: .79; filter: brightness(.62) saturate(.85); }
+  75% { opacity: .9; filter: brightness(.79) saturate(.84); }
+  to { opacity: .36; filter: brightness(.43); }
+}
+@keyframes suture-wrist {
+  0% { opacity: .3; transform: translate(-50%, -50%) scale(.5); }
+  12%, 21% { opacity: .9; }
+  36%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes suture-floor {
+  0%, 13% { opacity: 0; transform: translate(-50%, -50%) scale(.45,.11); }
+  34%, 74% { opacity: .78; transform: translate(-50%, -50%) scale(1,.29); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1,.32); }
+}
+@keyframes suture-ceiling {
+  0%, 43% { opacity: 0; transform: translate(-50%, -60%) scale(.4,.13); }
+  66%, 75% { opacity: .95; transform: translate(-50%, -50%) scale(1,.32); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.15,.36); }
+}
+@keyframes suture-column {
+  0%, 33% { opacity: 0; transform: translateX(-50%) scaleY(.06); }
+  57% { opacity: .65; transform: translateX(-50%) scaleY(1); }
+  70%, 82% { opacity: .8; transform: translateX(-50%) scaleY(1); }
+  100% { opacity: 0; transform: translateX(-50%) scaleY(.24); }
+}
+@keyframes suture-thread {
+  0%, 15% { opacity: 0; transform: translate(-50%,-50%) rotate(var(--thread-tilt)) scaleX(.19); }
+  37%, 61% { opacity: .62; transform: translate(-50%,-50%) rotate(var(--thread-tilt)) scaleX(1); }
+  100% { opacity: 0; transform: translate(-50%,-31%) rotate(var(--thread-tilt)) scaleX(.72); }
+}
+@keyframes suture-rain {
+  0%, 59% { opacity: 0; transform: translateY(-8%); }
+  76% { opacity: var(--sequence-strength); }
+  100% { opacity: 0; transform: translateY(19%); }
+}
+@keyframes suture-mote {
+  0% { opacity: 0; transform: scale(.25); }
+  31% { opacity: .78; }
+  100% { opacity: 0; transform: translateY(16cqh) scale(.4); }
+}
+.ultimate-return-strike[data-theme=suture] > i {
+  background: radial-gradient(ellipse, #d8ffd347, #73d7c140 28%, transparent 42%, #dffbd299 56%, transparent 73%);
+}
+.ultimate-return-strike[data-theme=suture] > b {
+  inset: 18%; background: radial-gradient(ellipse, transparent 49%, #d8f9e8bf 54%, transparent 69%);
+  animation-name: ultimate-return-ripple;
+}

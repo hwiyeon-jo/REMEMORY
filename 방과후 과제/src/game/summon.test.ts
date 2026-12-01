@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { recruitment } from '../data/roster'
-import { claimEvent, eventRewards, eventStatus } from './events'
+import { claimWelcomeMail, claimEvent, eventRewards, eventStatus } from './events'
+import type { EventId } from './events'
 import { defaults, editParty, isOwned, newProgress, parseSave, saveVersion } from './progress'
 import { parseSummons, summon, summonHistoryLimit } from './summon'
 import type { Banner } from './summon'
@@ -50,7 +51,7 @@ describe('소환과 천장', () => {
     const first = summon(wallet(), noah, 1, () => 0)!.progress
     const repeated = summon(first, noah, 1, () => 0)!
     expect(repeated.results[0]).toMatchObject({ owner: 'noah', duplicate: true, gold: 1500 })
-    expect(first.collection).toHaveLength(newProgress().collection.length + 7)
+    expect(first.collection).toHaveLength(newProgress().collection.length + 12)
     expect(repeated.progress.collection).toEqual(first.collection)
     expect(isOwned(first, 'noah')).toBe(true)
     expect(editParty(first, 'noah', true).party).toContain('noah')
@@ -69,6 +70,21 @@ describe('소환과 천장', () => {
 })
 
 describe('이벤트 보상과 저장', () => {
+  it('첫 접속 이벤트와 별개인 우편 보상을 한 번만 수령하고 저장한다', () => {
+    const progress = { ...newProgress(), wallet: { gold: 30, memory: 200 }, claimedEvents: ['welcome'] as EventId[] }
+    const old = parseSave(JSON.stringify({ version: saveVersion, progress, settings: { ...defaults, welcomeMemoryGranted: 5000 } }))!
+    expect(old.progress?.wallet.memory).toBe(200)
+    const received = claimWelcomeMail(old)
+    expect(received.progress?.wallet).toEqual({ gold: 30, memory: 5200 })
+    expect(received.progress?.claimedEvents).toEqual(['welcome'])
+    expect(claimWelcomeMail(received)).toBe(received)
+    const reloaded = parseSave(JSON.stringify(received))!
+    expect(claimWelcomeMail(reloaded)).toBe(reloaded)
+    const fresh = claimWelcomeMail({ version: saveVersion, progress: newProgress(), settings: defaults })
+    expect(fresh.progress?.wallet.memory).toBe(5000)
+    expect(fresh.progress?.claimedEvents).toEqual([])
+  })
+
   it('최근 뽑기를 개별 저장하고 최신 순으로 최대 100개만 유지한다', () => {
     const time = Date.UTC(2026, 10, 21)
     let progress = wallet()

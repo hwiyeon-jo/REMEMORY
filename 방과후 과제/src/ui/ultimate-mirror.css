@@ -1,0 +1,160 @@
+.ultimate-cinematic.ultimate-sequence[data-theme=mirror] {
+  background: #0c0b11;
+}
+.ultimate-sequence[data-theme=mirror] .sequence-camera {
+  animation-name: mirror-camera;
+}
+.ultimate-sequence[data-theme=mirror] .sequence-backdrop {
+  animation-name: mirror-corridor;
+}
+.mirror-surfaces, .mirror-optics {
+  position: absolute;
+  inset: 0;
+}
+.mirror-entrance-seam {
+  position: absolute;
+  inset: 0 48%;
+  background: linear-gradient(90deg, transparent, #c3cad366 49%, #f6eaefb0 50%, #7b28474f 53%, transparent);
+  clip-path: polygon(50% 0, 62% 33%, 49% 51%, 67% 76%, 54% 100%, 42% 100%, 57% 76%, 39% 52%, 51% 32%);
+  animation: mirror-seam var(--cutin-length) both;
+}
+.mirror-pane {
+  position: absolute;
+  width: calc(min(23cqw, 19cqh) * var(--mirror-size));
+  aspect-ratio: .52;
+  transform-origin: center;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: polygon(19% 0, 88% 7%, 100% 70%, 75% 100%, 4% 88%, 0 22%);
+  background: linear-gradient(135deg, #daedf6a3 1%, #403e55 9%, #181722 44%, #676376b3 69%, #d3d8e6b0 99%);
+  animation: mirror-pane-turn var(--cutin-length) both;
+}
+.mirror-pane img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1) scale(1.06);
+  filter: grayscale(.85) contrast(1.04) brightness(.77);
+  opacity: .77;
+}
+.mirror-pane i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 21%, #eff2ff47 24%, transparent 33%,
+    transparent 51%, #a73a5c6b 53%, transparent 58%);
+  animation: mirror-pane-glint var(--cutin-length) both;
+}
+.mirror-ray {
+  position: absolute;
+  width: hypot(var(--ray-x), var(--ray-y));
+  height: clamp(1px, .32cqh, 3px);
+  rotate: atan2(var(--ray-y), var(--ray-x));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #ffbecfa6, #c12c5cae 19%, #e4557c8c 68%, #ffe0e9ca);
+  box-shadow: 0 0 1.1cqh #b3265470;
+  animation: mirror-ray-reflect var(--cutin-length) var(--ray-delay) both;
+}
+.mirror-ray[data-focus=true] {
+  animation: mirror-ray-focus var(--cutin-length) both;
+}
+.mirror-focus {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(44cqw, 43cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff0ef 0%, #ffb0c2 3%, #d92c59b5 8%, #8b124c53 20%, transparent 45%),
+    radial-gradient(circle, transparent 52%, #bc3f68aa 55%, #7f254853 60%, transparent 67%);
+  animation: mirror-focus-release var(--cutin-length) both;
+}
+.mirror-debris {
+  position: absolute;
+  width: clamp(4px, 2.7cqh, 24px);
+  aspect-ratio: .7;
+  clip-path: polygon(18% 0, 100% 21%, 67% 100%, 0 66%);
+  background: linear-gradient(138deg, #e6ecfbdd 0%, #838aa3ac 21%, #39354ae0 43%, #c26a89c0 65%, #e4dce9b0 96%);
+  animation: mirror-debris-fall var(--cutin-length) both;
+}
+.mirror-debris:nth-child(3n) {
+  clip-path: polygon(0 16%, 98% 0, 82% 51%, 37% 100%);
+}
+.ultimate-sequence[data-theme=mirror][data-impact=true] .mirror-ray { animation-play-state: paused; }
+@keyframes mirror-camera {
+  0%, 6% { transform: scale(1.15) translateX(-5%); }
+  14% { transform: scale(1.06) translateX(2%); }
+  32% { transform: scale(1.14) translateX(-3%) rotate(-1.9deg); }
+  37% { transform: scale(1.19) translateX(-3%) rotate(-1.9deg); }
+  38%, 46% { transform: scale(1.14) translateX(4%) rotate(2deg); }
+  47%, 58% { transform: scale(1.09) translateX(-2%) rotate(-1deg); }
+  69%, 81% { transform: scale(1.03); }
+  100% { transform: scale(1.12) translateX(3%); }
+}
+@keyframes mirror-corridor {
+  from { opacity: .35; filter: saturate(.4) brightness(.42); }
+  18%, 63% { opacity: .9; filter: saturate(.62) brightness(.72); }
+  72% { opacity: .96; filter: saturate(.85) brightness(.78); }
+  to { opacity: .35; filter: saturate(.55) brightness(.56); }
+}
+@keyframes mirror-seam {
+  from { opacity: 0; transform: scaleY(.2); }
+  7% { opacity: .84; transform: scaleY(1.2); }
+  16%, 100% { opacity: 0; transform: scaleX(2.5); }
+}
+@keyframes mirror-pane-turn {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--mirror-tilt)) scale(.2); }
+  13% { opacity: .62; transform: translate(-50%, -50%) rotate(var(--mirror-tilt)) scale(.84); }
+  30%, 64% { opacity: .82; transform: translate(-50%, -50%) rotate(var(--mirror-tilt)) scale(1); }
+  76% { opacity: .22; transform: translate(calc(-50% + var(--mirror-drop)), -19%) rotate(var(--mirror-tilt)) scale(.84); }
+  87%, 100% { opacity: 0; transform: translate(calc(-50% + var(--mirror-drop)), 30%) rotate(var(--mirror-tilt)) scale(.35); }
+}
+@keyframes mirror-pane-glint {
+  0%, 34% { opacity: .35; }
+  64% { opacity: .68; }
+  69% { opacity: .9; }
+  83%, 100% { opacity: 0; }
+}
+@keyframes mirror-ray-reflect {
+  0%, 31% { opacity: 0; transform: scaleX(.02); }
+  38% { opacity: var(--sequence-strength); transform: scaleX(1); }
+  56% { opacity: .46; transform: scaleX(1); }
+  62%, 100% { opacity: 0; transform: scaleX(.25); }
+}
+@keyframes mirror-ray-focus {
+  0%, 52% { opacity: 0; transform: scaleX(.02); }
+  64% { opacity: .86; transform: scaleX(1); }
+  70%, 100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes mirror-focus-release {
+  0%, 53% { opacity: 0; transform: translate(-50%, -50%) scale(.06); }
+  65% { opacity: .98; transform: translate(-50%, -50%) scale(.27); }
+  70% { opacity: .8; transform: translate(-50%, -50%) scale(1.12); }
+  85%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.56); }
+}
+@keyframes mirror-debris-fall {
+  0%, 65% { opacity: 0; transform: scale(.12); }
+  74% { opacity: .9; transform: translate(calc(var(--debris-x) * .64), -9cqh) rotate(calc(var(--debris-spin) * .55)); }
+  94%, 100% { opacity: 0; transform: translate(var(--debris-x), var(--debris-y)) rotate(var(--debris-spin)) scale(.45); }
+}
+.ultimate-return-strike[data-theme=mirror] > i {
+  background: radial-gradient(circle, #ffdde87a 2%, #991d4b63 24%, transparent 44%, #d3c4dfb0 49%, #5e17304f 54%, transparent 68%);
+}
+.ultimate-return-strike[data-theme=mirror] > b {
+  background: linear-gradient(157deg, transparent 43%, #cdd4e891 47%, #fbe6ebb4 50%, #ab274966 53%, transparent 57%);
+}
+.mirror-pane::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(126deg, #e3e4f1, #bb6a8d6b 50%, #f4d8e3);
+  clip-path: polygon(47% 0, 49% 28%, 43% 39%, 58% 48%, 53% 61%, 70% 71%, 62% 100%,
+    59% 100%, 66% 71%, 50% 62%, 55% 49%, 24% 47%, 0 36%, 24% 44%, 53% 46%, 41% 39%, 47% 28%);
+  animation: mirror-pane-crack var(--cutin-length) both;
+}
+@keyframes mirror-pane-crack {
+  0%, 64% { opacity: 0; }
+  68% { opacity: .8; }
+  78%, 100% { opacity: 0; }
+}

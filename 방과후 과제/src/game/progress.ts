@@ -1,7 +1,10 @@
-import { roster, storyHeroes } from '../data/roster'
-import type { RosterId } from '../data/roster'
+import { promotionSteps, roster, rosterIds, storyHeroes } from '../data/roster'
+import type { HeroPromotions, RosterId } from '../data/roster'
+import { outfitOwners } from '../data/outfits'
+import type { OutfitOwner } from '../data/outfits'
+import { encounterBalance } from '../data/encounterBalance'
 import { cardById, defaultDeck, limitCopies, maxCardsPerHero, maxDeck, maxParty } from '../data/cards'
-import { firstNode, story } from '../data/story'
+import { chapterFlags, firstNode, story, storyFlags } from '../data/story'
 import type { Chapter, Flag, Node } from '../data/story'
 import { clampOblivion } from './battle'
 import type { HeroId } from './types'
@@ -11,8 +14,9 @@ import { eventRewards } from './events'
 import type { EventId } from './events'
 
 export type ProfileHeroes = [RosterId | null, RosterId | null, RosterId | null]
+export type FormationSlots = (RosterId | null)[]
 export const maxBioLength = 120
-export interface Settings { speed: 'instant' | 'fast' | 'normal'; reducedMotion: boolean; volume: number; nickname?: string; loginDays?: string[]; profileBio?: string; profileAvatar?: RosterId; profileHeroes?: ProfileHeroes; featuredHero?: RosterId }
+export interface Settings { speed: 'instant' | 'fast' | 'normal'; reducedMotion: boolean; volume: number; nickname?: string; loginDays?: string[]; profileBio?: string; profileAvatar?: RosterId; profileHeroes?: ProfileHeroes; featuredHero?: RosterId; welcomeMailClaimed?: boolean; activeOutfits?: OutfitOwner[] }
 export const maxNicknameLength = 20
 export const defaults: Settings = { speed: 'normal', reducedMotion: false, volume: 75 }
 export const emptyWallet = { gold: 0, memory: 0 } as const
@@ -20,6 +24,11 @@ export interface Wallet { gold: number; memory: number }
 
 export interface Progress {
   wallet: Wallet
+  promotions: HeroPromotions
+  xp: number
+  clearedBattles: string[]
+  claimedAchievements: string[]
+  equippedWeapons: RosterId[]
   summons: SummonState
   claimedEvents: EventId[]
   chapter: Chapter
@@ -28,26 +37,58 @@ export interface Progress {
   collection: string[]
   deck: string[]
   party: HeroId[]
+  formationSlots?: FormationSlots
   oblivion: number
   history: string[]
 }
 export const playerMilestones = ['clearedPrologue', 'recruitedKain', 'recruitedLucia', 'clearedChapterOne'] as const satisfies readonly Flag[]
+export const maxPlayerLevel = 60
+export const xpPerLevel = 500
+const maxXp = (maxPlayerLevel - 1) * xpPerLevel
 
 export function playerLevel(progress: Progress) {
-  return 1 + playerMilestones.filter(flag => progress.flags[flag] === true).length
+  return Math.min(maxPlayerLevel, 1 + Math.floor(progress.xp / xpPerLevel))
+}
+
+export interface ProgressReward { xp: number; gold: number; memory: number }
+
+export function applyReward(progress: Progress, reward: ProgressReward): Progress {
+  return { ...progress, xp: Math.min(maxXp, progress.xp + reward.xp), wallet: {
+    gold: Math.min(Number.MAX_SAFE_INTEGER, progress.wallet.gold + reward.gold),
+    memory: Math.min(Number.MAX_SAFE_INTEGER, progress.wallet.memory + reward.memory),
+  } }
+}
+
+export function chapterReward(chapter: Chapter): ProgressReward {
+  return { xp: 500 + 400 * chapter, gold: 600 + 350 * chapter, memory: 120 + 80 * chapter }
+}
+
+export function battleReward(chapter: Chapter): ProgressReward {
+  return { xp: 300 + 300 * chapter, gold: 420 + 280 * chapter, memory: 80 + 60 * chapter }
+}
+
+export function finishStoryBattle(progress: Progress, oblivion: number): Progress {
+  const node = story[progress.nodeId]
+  if (node.type !== 'battle') return progress
+  const completed = { ...progress, oblivion }
+  const rewarded = progress.clearedBattles.includes(progress.nodeId) ? completed : applyReward({
+    ...completed, clearedBattles: [...progress.clearedBattles, progress.nodeId],
+  }, battleReward(node.chapter))
+  return goTo(rewarded, node.next)
 }
 
 export const saveVersion = 3
 export interface Save { version: typeof saveVersion; progress: Progress | null; settings: Settings }
 
 export function newProgress(): Progress {
-  return { wallet: { ...emptyWallet }, summons: newSummonState(), claimedEvents: [], chapter: 0, nodeId: firstNode, flags: {}, collection: defaultDeck('ian'), deck: defaultDeck('ian'),
+  return { wallet: { ...emptyWallet }, promotions: {}, xp: 0, clearedBattles: [], claimedAchievements: [], equippedWeapons: [],
+    summons: { ...newSummonState(), weapons: { ian: 1 } }, claimedEvents: [], chapter: 0, nodeId: firstNode, flags: {}, collection: defaultDeck('ian'), deck: defaultDeck('ian'),
     party: ['ian'], oblivion: 0, history: [] }
 }
 
 export function textOf(progress: Progress) {
   const node = story[progress.nodeId]
-  if (node.type === 'dialogue' && node.alternate && progress.flags[node.alternate.flag]) return node.alternate.text
+  if ((node.type === 'dialogue' || node.type === 'ending') && node.alternate && progress.flags[node.alternate.flag]) return node.alternate.text
   return 'text' in node ? node.text : ''
 }
 
@@ -57,56 +98,88 @@ export function isOwned(progress: Progress, id: RosterId) {
     progress.summons.heroes.includes(id)
 }
 
+export function promoteHero(progress: Progress, id: RosterId, free = false): Progress {
+  if (!Object.hasOwn(roster, id) || !isOwned(progress, id)) return progress
+  const rank = progress.promotions[id] ?? 0
+  const next = promotionSteps[rank]
+  if (!next || (!free && progress.wallet.gold < next.gold)) return progress
+  return {
+    ...progress,
+    promotions: { ...progress.promotions, [id]: rank + 1 },
+    wallet: free ? progress.wallet : { ...progress.wallet, gold: progress.wallet.gold - next.gold },
+  }
+}
+
+function grantSignatureWeapon(progress: Progress, owner: HeroId): Progress {
+  if (progress.summons.weapons[owner]) return progress
+  return { ...progress, summons: { ...progress.summons, weapons: { ...progress.summons.weapons, [owner]: 1 } } }
+}
+
 export function validateHeroSettings(settings: Settings, progress: Progress | null): Settings {
   const owned = (id: RosterId | null | undefined): id is RosterId => !!id && !!progress && isOwned(progress, id)
   const heroes = settings.profileHeroes
+  const outfits = settings.activeOutfits
   return {
     ...settings,
+    profileAvatar: owned(settings.profileAvatar) ? settings.profileAvatar : undefined,
     featuredHero: owned(settings.featuredHero) ? settings.featuredHero : undefined,
+    activeOutfits: outfits && outfitOwners.filter(id => owned(id) && outfits.includes(id)),
     profileHeroes: heroes && [owned(heroes[0]) ? heroes[0] : null, owned(heroes[1]) ? heroes[1] : null, owned(heroes[2]) ? heroes[2] : null],
   }
 }
 
 function recruit(progress: Progress, id: HeroId): Progress {
   const deck = defaultDeck(id)
-  return {
+  const withCards = {
     ...progress,
-    party: progress.party.includes(id) || progress.party.length >= maxParty ? progress.party : [...progress.party, id],
     collection: [...progress.collection, ...deck],
     deck: [...progress.deck, ...deck],
   }
+  return editParty(grantSignatureWeapon(withCards, id), id, true)
+}
+
+export function formationOf(progress: Progress): FormationSlots {
+  return progress.formationSlots ?? Array.from({ length: maxParty }, (_, index) => progress.party[index] ?? null)
+}
+
+export function setFormation(progress: Progress, slots: FormationSlots): Progress {
+  const party = slots.filter((id): id is RosterId => id !== null)
+  if (slots.length !== maxParty || !validParty(party) || party.some(id => !isOwned(progress, id))) return progress
+  if (slots.every((id, index) => id === formationOf(progress)[index])) return progress
+  return {
+    ...progress,
+    party,
+    formationSlots: [...slots],
+  }
 }
 export function editParty(progress: Progress, id: RosterId, add: boolean): Progress {
-  if (id === 'ian' || !isOwned(progress, id)) return progress
-  const member = id
-  const node = story[progress.nodeId]
-  if (node.type === 'battle' && node.finale) return progress
-  if (add && !progress.party.includes(member) && progress.party.length < maxParty) {
-    return { ...progress, party: [...progress.party, member] }
-  }
-  if (!add && progress.party.includes(member)) {
-    return { ...progress, party: progress.party.filter(hero => hero !== member) }
-  }
-  return progress
+  if (!isOwned(progress, id)) return progress
+  const slots = [...formationOf(progress)]
+  const index = slots.indexOf(id)
+  const target = add ? slots.indexOf(null) : index
+  if (target < 0 || (add && index >= 0)) return progress
+  slots[target] = add ? id : null
+  return setFormation(progress, slots)
+}
+
+export function setWeaponEquipped(progress: Progress, owner: RosterId, equipped: boolean): Progress {
+  if (!isOwned(progress, owner) || !progress.summons.weapons[owner] ||
+      progress.equippedWeapons.includes(owner) === equipped) return progress
+  return { ...progress, equippedWeapons: equipped ? [...progress.equippedWeapons, owner] :
+    progress.equippedWeapons.filter(id => id !== owner) }
 }
 
 export function encounterSetup(progress: Progress, node: Extract<Node, { type: 'battle' }>) {
   if (node.finale && !storyHeroes.every(id => isOwned(progress, id))) return null
-  const party = node.finale ? [...storyHeroes] : [...new Set([...progress.party, ...(node.guests ?? [])])].slice(0, maxParty)
-  const deck = party.flatMap(id => {
-    const selected = progress.deck.filter(card => cardById[card]?.ownerId === id)
-    return isOwned(progress, id) && selected.length ? selected : defaultDeck(id)
-  })
-  return { party, deck }
+  const party = [...new Set([...progress.party, ...(node.guests ?? [])])].slice(0, maxParty)
+  const deck = party.flatMap(defaultDeck)
+  return { party, deck, weapons: party.filter(id => progress.equippedWeapons.includes(id)), balance: encounterBalance(node) }
 }
 
 export function goTo(progress: Progress, id: string): Progress {
   if (!Object.hasOwn(story, id)) return progress
   const node = story[id]
   const next = { ...progress, nodeId: id, chapter: node.chapter }
-  if (node.type === 'battle' && node.finale && storyHeroes.every(hero => isOwned(next, hero))) {
-    return { ...next, party: [...storyHeroes] }
-  }
   if (node.type !== 'flag') return next
   next.flags = { ...next.flags, [node.flag]: true }
   let updated: Progress = next
@@ -114,6 +187,7 @@ export function goTo(progress: Progress, id: string): Progress {
     if (node.flag === 'clearedPrologue') updated = recruit(next, 'sera')
     if (node.flag === 'recruitedKain') updated = recruit(next, 'kain')
     if (node.flag === 'recruitedLucia') updated = recruit(next, 'lucia')
+    if (chapterFlags[node.chapter] === node.flag) updated = applyReward(updated, chapterReward(node.chapter))
   }
   return goTo(updated, node.next)
 }
@@ -130,6 +204,18 @@ export function advance(progress: Progress, choice?: number) {
   }
   if (node.type === 'dialogue' || node.type === 'narration') return goTo(update, node.next)
   return progress
+}
+
+export function skipStory(progress: Progress): Progress {
+  let current = progress
+  const visited = new Set<string>()
+  while (!visited.has(current.nodeId)) {
+    const node = story[current.nodeId]
+    if (node.type !== 'narration' && node.type !== 'dialogue') break
+    visited.add(current.nodeId)
+    current = advance(current)
+  }
+  return current
 }
 
 export function copies(cards: string[], id: string) {
@@ -154,15 +240,27 @@ export function editDeck(progress: Progress, id: string, add: boolean): Progress
   return progress
 }
 
-const flagKeys = ['trustedSera', 'keptRecord', 'heardNames', 'clearedPrologue', 'metLea', 'recruitedKain', 'metAdel', 'recruitedLucia',
-  'clearedChapterOne', 'clearedChapterTwo', 'clearedChapterThree', 'clearedChapterFour']
+export function adminProgress(): Progress {
+  const progress = newProgress()
+  const flags = Object.fromEntries(storyFlags.map(flag => [flag, true]))
+  return goTo({
+    ...progress,
+    flags,
+    party: [...storyHeroes],
+    deck: storyHeroes.flatMap(defaultDeck),
+    collection: rosterIds.flatMap(defaultDeck),
+    summons: { ...progress.summons, heroes: [...rosterIds], weapons: Object.fromEntries(rosterIds.map(id => [id, 1])) },
+    wallet: { gold: Number.MAX_SAFE_INTEGER, memory: Number.MAX_SAFE_INTEGER },
+    xp: maxXp,
+  }, 'ending')
+}
 const record = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value)
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every(item => typeof item === 'string')
 function isRosterId(value: unknown): value is RosterId {
   return typeof value === 'string' && Object.hasOwn(roster, value)
 }
 function validParty(value: unknown): value is HeroId[] {
-  return strings(value) && value[0] === 'ian' && value.length <= maxParty &&
+  return strings(value) && value.length > 0 && value.length <= maxParty &&
     new Set(value).size === value.length && value.every(id => Object.hasOwn(roster, id))
 }
 
@@ -223,6 +321,7 @@ export function parseSave(raw: string): Save | null {
         typeof volume !== 'number' || !Number.isFinite(volume) || volume < 0 || volume > 100) return null
     const nickname = typeof value.settings.nickname === 'string' ? value.settings.nickname.trim() : ''
     const settings: Settings = { speed, reducedMotion, volume }
+    if (value.settings.welcomeMailClaimed === true) settings.welcomeMailClaimed = true
     if (nickname && nickname.length <= maxNicknameLength) settings.nickname = nickname
     if (strings(value.settings.loginDays)) {
       settings.loginDays = [...new Set(value.settings.loginDays.filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day)))]
@@ -231,6 +330,8 @@ export function parseSave(raw: string): Save | null {
     if (typeof profileBio === 'string') settings.profileBio = profileBio.trim().slice(0, maxBioLength)
     if (isRosterId(profileAvatar)) settings.profileAvatar = profileAvatar
     if (isRosterId(featuredHero)) settings.featuredHero = featuredHero
+    const activeOutfits = value.settings.activeOutfits
+    if (strings(activeOutfits)) settings.activeOutfits = outfitOwners.filter(id => activeOutfits.includes(id))
     if (Array.isArray(profileHeroes) && profileHeroes.length === 3) {
       const [first, second, third] = profileHeroes.map(id => isRosterId(id) ? id : null)
       settings.profileHeroes = [first, second === first ? null : second, third === first || third === second ? null : third]
@@ -239,7 +340,7 @@ export function parseSave(raw: string): Save | null {
     if (p === null) return { version: saveVersion, settings: validateHeroSettings(settings, null), progress: null }
     if (!record(p) || typeof p.nodeId !== 'string' || !Object.hasOwn(story, p.nodeId) ||
         p.chapter !== story[p.nodeId].chapter || story[p.nodeId].type === 'flag' ||
-        !record(p.flags) || !Object.entries(p.flags).every(([key, item]) => flagKeys.includes(key) && typeof item === 'boolean') ||
+        !record(p.flags) || !Object.entries(p.flags).every(([key, item]) => storyFlags.some(flag => flag === key) && typeof item === 'boolean') ||
         !strings(p.deck) || !strings(p.collection) || p.deck.length > maxDeck || !validParty(p.party) ||
         typeof p.oblivion !== 'number' || !Number.isFinite(p.oblivion) || clampOblivion(p.oblivion) !== p.oblivion ||
         !strings(p.history)) return null
@@ -256,13 +357,33 @@ export function parseSave(raw: string): Save | null {
     const wallet = { gold: amount(storedWallet.gold), memory: amount(storedWallet.memory) }
     const savedEvents = strings(p.claimedEvents) ? p.claimedEvents : []
     const claimedEvents = eventRewards.map(event => event.id).filter(id => savedEvents.includes(id))
-    const progress: Progress = { wallet, summons: parseSummons(p.summons), claimedEvents, chapter: story[p.nodeId].chapter, nodeId: p.nodeId, flags: p.flags,
+    const flags = p.flags
+    const xp = p.xp === undefined ? playerMilestones.filter(flag => flags[flag] === true).length * xpPerLevel : Math.min(maxXp, amount(p.xp))
+    const clearedBattles = strings(p.clearedBattles) ? [...new Set(p.clearedBattles.filter(id => Object.hasOwn(story, id) && story[id].type === 'battle'))] :
+      Object.entries(story).filter(([, node]) => node.type === 'battle' && (flags[chapterFlags[node.chapter]] || node.next === p.nodeId)).map(([id]) => id)
+    const claimedAchievements = strings(p.claimedAchievements) ? [...new Set(p.claimedAchievements)] : []
+    const progress: Progress = { wallet, promotions: {}, xp, clearedBattles, claimedAchievements, equippedWeapons: [], summons: parseSummons(p.summons), claimedEvents, chapter: story[p.nodeId].chapter, nodeId: p.nodeId, flags,
       deck, collection, party: p.party, oblivion: p.oblivion, history: p.history }
+    if (Array.isArray(p.formationSlots) && p.formationSlots.length === maxParty &&
+        p.formationSlots.every(id => id === null || isRosterId(id)) &&
+        p.formationSlots.filter(id => id !== null).every((id, index) => id === progress.party[index]) &&
+        p.formationSlots.filter(id => id !== null).length === progress.party.length) {
+      progress.formationSlots = p.formationSlots
+    }
     if (value.version === 1) {
       const expected = p.flags.recruitedKain ? ['ian', 'sera', 'kain'] : ['ian', 'sera']
       if (progress.party.join(',') !== expected.join(',')) return null
     }
-    const migrated = legacy ? migrateLegacy(progress, value.version) : progress
+    const migrated = storyHeroes.reduce((current, owner) => isOwned(current, owner)
+      ? grantSignatureWeapon(current, owner) : current, legacy ? migrateLegacy(progress, value.version) : progress)
+    const savedWeapons = strings(p.equippedWeapons) ? p.equippedWeapons : []
+    const savedPromotions = record(p.promotions) ? p.promotions : {}
+    for (const id of rosterIds) {
+      const rank = amount(savedPromotions[id])
+      if (rank > 0 && rank <= promotionSteps.length && isOwned(migrated, id)) migrated.promotions[id] = rank
+    }
+    migrated.equippedWeapons = [...new Set(savedWeapons)].filter(isRosterId)
+      .filter(id => isOwned(migrated, id) && !!migrated.summons.weapons[id])
     if (migrated.party.some(id => !isOwned(migrated, id))) return null
     if (migrated.collection.some(id => !isOwned(migrated, cardById[id].ownerId!))) return null
     if (migrated.deck.some(id => {

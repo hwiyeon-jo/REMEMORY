@@ -1,0 +1,95 @@
+{
+  "catalog": {
+    "core": {
+      "name": "REMEMORY 핵심체"
+    },
+    "choir": {
+      "name": "가면 성가대"
+    },
+    "apostle": {
+      "name": "거짓 낙원의 사도"
+    },
+    "mercy": {
+      "name": "격리병동 관리자 머시 코드"
+    },
+    "extractor": {
+      "name": "기억 추출장치"
+    },
+    "wanderer": {
+      "name": "망각 배회자"
+    },
+    "archiveSentinel": {
+      "name": "봉인 서고 파수기"
+    },
+    "nurseDoll": {
+      "name": "봉합 간호인형"
+    },
+    "screamCollector": {
+      "name": "비명 수집자"
+    },
+    "executioner": {
+      "name": "속죄 집행자"
+    },
+    "timeLeak": {
+      "name": "시간 누수체"
+    },
+    "replica": {
+      "name": "실패한 복제병"
+    },
+    "pulseShadow": {
+      "name": "심박 그림자"
+    },
+    "abyssKeeper": {
+      "name": "심연의 서고지기"
+    },
+    "forgedLibrarian": {
+      "name": "위조 사서"
+    },
+    "lanternWraith": {
+      "name": "유리등 망령"
+    },
+    "remains": {
+      "name": "제13 실험체 리메인"
+    },
+    "erodedPatient": {
+      "name": "침식 환자"
+    },
+    "watchdog": {
+      "name": "파손 경비견"
+    },
+    "pageEater": {
+      "name": "페이지 포식충"
+    },
+    "chainBeast": {
+      "name": "봉인 사슬수"
+    }
+  },
+  "opponents": {
+    "failure": "remains",
+    "resident": "wanderer",
+    "patient": "erodedPatient",
+    "eater": "pageEater",
+    "mother": "choir",
+    "bailiff": "executioner",
+    "presskeeper": "extractor",
+    "echoReplica": "replica",
+    "originalGuard": "archiveSentinel",
+    "maskedDeputy": "forgedLibrarian",
+    "regent": "apostle",
+    "clockWarden": "timeLeak",
+    "abel": "core",
+    "watchdog": "watchdog",
+    "abyssKeeper": "abyssKeeper",
+    "nurseDoll": "nurseDoll",
+    "screamCollector": "screamCollector",
+    "mercy": "mercy",
+    "pulseShadow": "pulseShadow",
+    "lanternWraith": "lanternWraith",
+    "extractor": "extractor",
+    "archiveSentinel": "archiveSentinel",
+    "choir": "choir",
+    "remains": "remains",
+    "apostle": "apostle",
+    "chainBeast": "chainBeast"
+  }
+}

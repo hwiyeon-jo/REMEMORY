@@ -34,7 +34,7 @@ export interface Card {
   oncePerTurn?: boolean
 }
 export interface CardSelection { enemy?: string; ally?: string; hand?: number }
-export type Action = { type: 'attack' | 'shield' | 'strength' | 'curse' | 'weak'; amount: number }
+export type Action = { type: 'attack' | 'ultimate' | 'shield' | 'strength' | 'curse' | 'weak'; amount: number }
 
 export interface Unit {
   id: string
@@ -44,6 +44,9 @@ export interface Unit {
   shield: number
   statusEffects: Partial<Record<Status, number>>
   counters?: number[]
+  weapon?: HeroId
+  promotion?: { attack: number; defense: number }
+  sleepSource?: HeroId
   portraitAssetId: string
   element: Element
   isAlive: boolean
@@ -67,18 +70,23 @@ export interface Battle {
   enemies: Enemy[]
   deck: string[]
   hand: string[]
+  cardsDrawn: number
   discard: string[]
   spentUltimates: string[]
   energy: number
   turn: number
   oblivion: number
+  enemyTurn: { nextIndex: number; action?: { actor: string; type: Action['type'] | 'cancel' | 'bleed'; target?: string; amount?: number } } | null
   seed: number
   nextCopy: number
+  weaponTriggers: Partial<Record<HeroId, number>>
+  eliseBonusQueued: boolean
+  discountedCopies: string[]
   freeNext: boolean
   used: string[]
   attacks: RecordedAttack[]
   revealed: boolean
-  motion: { actor: string; animationId: string; serial: number } | null
+  motion: { actor: string; animationId: string; serial: number; targets?: string[]; impactTargets?: string[]; impactHits?: Record<string, number>; impactDamage?: { hp: number; shield: number }; area?: boolean } | null
   result: 'playing' | 'victory' | 'defeat'
   log: string[]
 }

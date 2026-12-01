@@ -1,0 +1,105 @@
+.ultimate-cinematic.ultimate-sequence[data-theme=confession] { background: #190e12; }
+.ultimate-sequence[data-theme=confession] .sequence-camera { animation-name: confession-camera; }
+.ultimate-sequence[data-theme=confession] .sequence-backdrop { animation-name: confession-room; }
+.confession-effects { position: absolute; inset: 0; }
+.confession-floor {
+  position: absolute; left: 50%; top: var(--pose-ground); width: min(83cqw, 104cqh); aspect-ratio: 1;
+  border: 1px solid #c297627d; border-radius: 50%;
+  background: radial-gradient(circle, transparent 45%, #c38a6254 49%, transparent 52%,
+    #90554b23 64%, #d2aa7677 72%, transparent 80%);
+  animation: confession-floor var(--cutin-length) both;
+}
+.confession-floor::before {
+  content: ""; position: absolute; inset: 14%;
+  border: 1px solid #c99d6975; transform: rotate(45deg) scale(.77);
+  box-shadow: 0 0 2cqh #a8684c66, inset 0 0 2cqh #a8684c44;
+}
+.confession-chain {
+  position: absolute; left: 52%; top: 38%; width: min(var(--chain-span), 67cqh);
+  height: clamp(10px, 3.4cqh, 28px); transform-origin: left center;
+  display: flex; align-items: center; rotate: var(--chain-angle);
+  animation: confession-chain calc(5830ms - var(--chain-delay)) var(--chain-delay) both;
+}
+.confession-chain i {
+  flex: 1 1 0; height: 85%; margin-left: -3%; border-radius: 46%;
+  border: clamp(1px, .55cqh, 5px) solid #a47b55;
+  border-top-color: #e6bb83; border-bottom-color: #653c31;
+  box-shadow: 0 .45cqh .5cqh #1a0b0b94, inset 0 0 .6cqh #d39e623d;
+}
+.confession-chain i:nth-child(even) { height: 42%; border-top-color: #bb844d; border-bottom-color: #926343; }
+.confession-chain-seal {
+  position: absolute; right: -2%; top: 50%; width: 7%; aspect-ratio: 1;
+  border: 1px solid #e8c599; rotate: 45deg; translate: 0 -50%;
+  background: radial-gradient(circle, #f5ce985e, #7950399c 53%, transparent 72%);
+  box-shadow: 0 0 1.4cqh #d7996394;
+}
+.confession-tension {
+  position: absolute; left: 50%; top: 41%; width: min(65cqw, 76cqh); aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 36%, #71384721 45%, #d3a4727a 61%,
+    transparent 69%, #b583589f 77%, transparent 84%);
+  animation: confession-tension var(--cutin-length) both;
+}
+.confession-protection {
+  position: absolute; left: 50%; top: var(--pose-ground); width: min(92cqw, 116cqh); aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e4f9fd62, #6fbac728 28%, transparent 42%,
+    #5eafc44d 53%, #d9f7fdb8 68%, #8bb4cf65 71%, transparent 82%);
+  animation: confession-protection var(--cutin-length) both;
+}
+.confession-protection i {
+  position: absolute; inset: 9%; border: 1px solid #e1f9fb8c; border-radius: 50%;
+  box-shadow: inset 0 0 1.65cqh #a6e1ed46;
+}
+.confession-protection i:last-child { inset: 24%; rotate: 45deg; border-radius: 15%; }
+@keyframes confession-camera {
+  0% { transform: translateX(-5%) rotate(-2deg) scale(1.12); }
+  18% { transform: translateX(1.5%) rotate(1.2deg) scale(1.06); }
+  35% { transform: translate(-3%,2%) rotate(-1.6deg) scale(1.13); }
+  54% { transform: translate(4%,-1%) rotate(2.4deg) scale(1.12); }
+  66%, 72% { transform: scale(1.055); }
+  100% { transform: none; }
+}
+@keyframes confession-room {
+  from { opacity: .25; filter: brightness(.38) sepia(.17); }
+  22%, 62% { opacity: .84; filter: brightness(.6) sepia(.22) saturate(.85); }
+  69% { opacity: .89; filter: brightness(.76) saturate(.72); }
+  to { opacity: .37; filter: brightness(.46); }
+}
+@keyframes confession-floor {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.4,.12); }
+  16%, 62% { opacity: .81; transform: translate(-50%,-50%) scale(1,.28); }
+  82%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(.86,.23); }
+}
+@keyframes confession-chain {
+  0% { opacity: 0; transform: scaleX(.04); }
+  31% { opacity: .93; transform: scaleX(.92); }
+  46% { transform: scaleX(1.09); } 63% { opacity: .85; transform: scaleX(.73); }
+  76% { opacity: .69; transform: scaleX(.51); }
+  100% { opacity: 0; transform: scaleX(.47); }
+}
+@keyframes confession-tension {
+  0%, 53% { opacity: 0; transform: translate(-50%,-50%) scale(1.55); }
+  61% { opacity: .83; } 67% { opacity: .96; transform: translate(-50%,-50%) scale(.58); }
+  84%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(.2); }
+}
+@keyframes confession-protection {
+  0%, 61% { opacity: 0; transform: translate(-50%,-50%) scale(.16,.07); }
+  72% { opacity: var(--sequence-strength); transform: translate(-50%,-50%) scale(1.12,.39); }
+  87% { opacity: .64; transform: translate(-50%,-50%) scale(1.27,.44); }
+  100% { opacity: .21; transform: translate(-50%,-50%) scale(1.32,.45); }
+}
+.ultimate-return-strike[data-theme=confession][data-ally=true] > i {
+  background: radial-gradient(ellipse, #a2dbe944, transparent 40%, #d0f3ffb0 52%, #6084ac57 61%, transparent 74%);
+}
+.ultimate-return-strike[data-theme=confession][data-ally=true] > b {
+  background: radial-gradient(ellipse, transparent 45%, #b8e4f69e 53%, transparent 68%);
+  animation-name: ultimate-return-ripple;
+}
+.ultimate-return-strike[data-theme=confession][data-ally=false] > i {
+  background: radial-gradient(ellipse, #9a4b3d55, transparent 41%, #e0ad76b3 51%, #a26a436e 57%, transparent 72%);
+}
+.ultimate-return-strike[data-theme=confession][data-ally=false] > b {
+  background: repeating-linear-gradient(156deg, transparent 0 25%, #e0aa72a2 31%, #81504783 34%, transparent 38% 53%);
+  mask-image: radial-gradient(ellipse, #000 22%, transparent 73%);
+}

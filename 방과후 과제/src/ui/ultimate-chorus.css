@@ -1,0 +1,166 @@
+.ultimate-cinematic.ultimate-sequence[data-theme=chorus] {
+  background: #110810;
+}
+.ultimate-sequence[data-theme=chorus] .sequence-camera {
+  animation-name: chorus-camera;
+}
+.ultimate-sequence[data-theme=chorus] .sequence-backdrop {
+  animation-name: chorus-hall;
+}
+.ultimate-sequence[data-theme=chorus] .sequence-actor {
+  animation-name: chorus-actor;
+}
+.chorus-floor {
+  position: absolute;
+  left: 50%;
+  top: 79%;
+  width: min(90cqw, 110cqh);
+  height: 26cqh;
+  animation: chorus-floor-reveal var(--cutin-length) both;
+}
+.chorus-floor i {
+  position: absolute;
+  border: 1px solid #d5749b88;
+  border-radius: 50%;
+  box-shadow: inset 0 0 1.4cqh #9f234b5e;
+}
+.chorus-effects, .chorus-notes {
+  position: absolute;
+  inset: 0;
+}
+.chorus-staff {
+  position: absolute;
+  inset: 23% 4% 20%;
+  transform-origin: center;
+  animation: chorus-staff-reveal var(--cutin-length) both;
+}
+.chorus-staff i {
+  position: absolute;
+  inset: calc(5% + var(--staff-line) * 7%) -3% 12%;
+  border-top: 1px solid #dba0bb80;
+  border-radius: 55%;
+  box-shadow: 0 -1px .65cqh #ef679d50;
+  transform: rotate(-9deg);
+}
+.chorus-notes i {
+  position: absolute;
+  width: clamp(5px, 1.25cqh, 12px);
+  aspect-ratio: 1.55;
+  border-radius: 50%;
+  background: #f4b4cce0;
+  box-shadow: 0 0 .8cqh #d4769ba0;
+  rotate: -18deg;
+  animation: chorus-note-drift calc(5100ms - var(--note-delay)) var(--note-delay) both;
+}
+.chorus-notes i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 45%;
+  width: 1px;
+  height: 2cqh;
+  background: linear-gradient(#dd749844, #f5bad2);
+}
+.chorus-ring, .chorus-final-wave, .chorus-refraction {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(80cqw, 106cqh);
+  aspect-ratio: 1.72;
+  border-radius: 50%;
+}
+.chorus-ring {
+  isolation: isolate;
+  background: radial-gradient(ellipse closest-side,
+    transparent 63%, #6f244d0f 70%, #b75c814d 77%, #efb4ca82 80%, #93396044 82%, transparent 91%),
+    radial-gradient(ellipse closest-side, transparent 67%, #d776b048 70%, transparent 74%);
+  animation: chorus-conduct calc(3910ms - var(--ring-at)) var(--ring-at) ease-in-out both;
+}
+.chorus-ring::before, .chorus-final-wave::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  background: conic-gradient(from 28deg,
+    transparent, #ffd8e5ca 7%, #7a224d42 19%, transparent 27%, #cb638a90 39%,
+    transparent 57%, #fac4d6aa 74%, #a24c6d24 84%, transparent 93%);
+  mask-image: radial-gradient(ellipse closest-side, transparent 71%, #000 77%, #000 79%, transparent 86%);
+  animation: chorus-wave-crest 2.1s linear infinite;
+}
+.chorus-final-wave {
+  background: radial-gradient(ellipse closest-side, transparent 46%, #4e12352c 53%, transparent 57%,
+    #ac507940 62%, transparent 67%, #b24d7750 74%, #ed9dbed5 77%, #ffe3eda6 79%, #9b285c69 81%, transparent 92%);
+  animation: chorus-merge var(--cutin-length) both;
+}
+.chorus-final-wave::before { inset: -13%; }
+.chorus-refraction {
+  backdrop-filter: blur(2px) saturate(1.3) brightness(1.1);
+  mask-image: radial-gradient(ellipse closest-side, transparent 57%, #000 70%, #000 76%, transparent 88%);
+  animation: chorus-distortion var(--cutin-length) both;
+}
+@keyframes chorus-wave-crest {
+  from { transform: rotate(-9deg); }
+  50% { transform: rotate(11deg); }
+  to { transform: rotate(-9deg); }
+}
+@keyframes chorus-camera {
+  0% { transform: translate(-4%, 0) rotate(-2deg) scale(1.06); }
+  13% { transform: translate(1%, -4%) rotate(1.2deg) scale(1.08); }
+  32% { transform: translate(0, 2%) rotate(.5deg) scale(1.04); }
+  45% { transform: translate(-4%, .5%) rotate(-2.1deg) scale(1.1); }
+  61% { transform: translate(4%, -1%) rotate(1.9deg) scale(1.09); }
+  78%, 100% { transform: none; }
+}
+@keyframes chorus-hall {
+  0% { opacity: .19; filter: blur(9px) brightness(.38) saturate(.72); }
+  18%, 66% { opacity: .91; filter: brightness(.57) saturate(.8); }
+  100% { opacity: .46; filter: brightness(.37) saturate(.6); }
+}
+@keyframes chorus-actor {
+  from { opacity: .16; transform: translateY(2%) scale(.97); }
+  17% { opacity: 1; transform: none; }
+  52% { opacity: 1; transform: translateX(1%) scale(1.012); }
+  72%, 100% { opacity: 1; transform: none; }
+}
+@keyframes chorus-floor-reveal {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
+  16% { opacity: .74; transform: translate(-50%, -50%) scale(.9); }
+  54% { opacity: .52; }
+  85%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
+@keyframes chorus-staff-reveal {
+  0%, 12% { opacity: 0; transform: scale(.84) translateY(5%); }
+  27%, 53% { opacity: .83; transform: none; }
+  70% { opacity: .42; }
+  96%, 100% { opacity: 0; transform: scale(1.2) translateY(-12%); }
+}
+@keyframes chorus-note-drift {
+  0% { opacity: 0; transform: scale(.45); }
+  24%, 54% { opacity: .82; }
+  100% { opacity: 0; transform: translate(var(--note-drift), -24cqh) scale(.35); }
+}
+@keyframes chorus-conduct {
+  from { opacity: .1; transform: translate(-50%, -50%) rotate(var(--ring-tilt)) scale(.16); }
+  50% { opacity: var(--sequence-strength); transform: translate(-50%, -50%) rotate(var(--ring-tilt)) scale(1.04); }
+  to { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scale(.58); }
+}
+@keyframes chorus-merge {
+  0%, 56% { opacity: 0; transform: translate(-50%, -50%) scale(.65); }
+  64% { opacity: .64; transform: translate(-50%, -50%) scale(.56); }
+  73% { opacity: var(--sequence-strength); }
+  87%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.9); }
+}
+@keyframes chorus-distortion {
+  0%, 64% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
+  71% { opacity: .85; }
+  86%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.15); }
+}
+.ultimate-return-strike[data-theme=chorus] > i {
+  background: radial-gradient(ellipse, transparent 37%, #df95bb65 47%, #80315d53 55%, transparent 65%);
+}
+.ultimate-return-strike[data-theme=chorus] > b {
+  inset: 14%;
+  background: radial-gradient(ellipse, transparent 42%, #ecaec794 48%, #69244f50 55%, transparent 63%);
+  animation-name: ultimate-return-ripple;
+  animation-delay: 70ms;
+}

@@ -1,12 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
+import audioAssets from './audio-assets.mjs'
 
 export default defineConfig({
   base: './',
   plugins: [
     react(),
     tailwind(),
+    audioAssets(),
     {
       name: 'local-file-launch',
       apply: 'build',

@@ -1,0 +1,120 @@
+.ultimate-cinematic.ultimate-sequence[data-theme=verdict] { background: #110c09; }
+.ultimate-sequence[data-theme=verdict] .sequence-camera { animation-name: verdict-camera; }
+.ultimate-sequence[data-theme=verdict] .sequence-backdrop { animation-name: verdict-court; }
+.verdict-effects { position: absolute; inset: 0; }
+.verdict-scales {
+  position: absolute; left: 50%; top: 12%; width: min(74cqw, 87cqh); height: 63%;
+  filter: drop-shadow(0 0 2cqh #ad754650); animation: verdict-scales var(--cutin-length) both;
+}
+.verdict-pillar {
+  position: absolute; inset: 0 45% 0; clip-path: polygon(50% 0, 73% 10%, 59% 84%, 100% 100%, 0 100%, 41% 84%, 27% 10%);
+  background: linear-gradient(90deg, #6a472c, #e4bc82a8 46%, #8b603da8 64%, #4d3021);
+}
+.verdict-balance {
+  position: absolute; left: 12%; top: 24%; width: 76%; height: 51%;
+  border-top: .65cqh solid #d3a878b8; animation: verdict-balance var(--cutin-length) both;
+}
+.verdict-balance i {
+  position: absolute; top: -1%; width: 35%; height: 100%;
+  background: linear-gradient(73deg, transparent 47%, #d7ab758a 49%, transparent 51%),
+    linear-gradient(-73deg, transparent 47%, #d7ab758a 49%, transparent 51%);
+  clip-path: polygon(50% 0, 100% 88%, 80% 100%, 20% 100%, 0 88%);
+}
+.verdict-balance i:first-child { left: -17.5%; }
+.verdict-balance i:last-child { right: -17.5%; }
+.verdict-balance i::after {
+  content: ""; position: absolute; inset: 75% 0 0; border-radius: 0 0 70% 70%;
+  background: linear-gradient(0deg, #5f3c27, #d3a675ca 64%, #fbddb3a9);
+}
+.verdict-seal, .verdict-mark, .verdict-wave {
+  position: absolute; left: 50%; width: min(75cqw, 93cqh); aspect-ratio: 1;
+  border: 1px solid #dfb47e9c; border-radius: 50%;
+}
+.verdict-seal {
+  top: var(--seal-height); background: radial-gradient(circle, transparent 61%, #d9a3644f 62%, transparent 69%);
+  animation: verdict-seal calc(5730ms - var(--seal-delay)) var(--seal-delay) both;
+}
+.verdict-seal > i {
+  position: absolute; inset: 17%; border: 1px solid #f0c68c7a; rotate: 45deg;
+}
+.verdict-seal > i:last-child { inset: 29%; rotate: 0deg; }
+.verdict-column {
+  position: absolute; inset: -15% 35% 29%; transform-origin: 50% 8%;
+  clip-path: polygon(11% 0, 92% 0, 82% 84%, 61% 100%, 39% 100%, 20% 84%);
+  background: linear-gradient(90deg, transparent, #9864333d 20%, #f4c58482 40%, #fff0cdbe 48%,
+    #fff5d2e8 51%, #eac289ac 64%, #ae784b42 81%, transparent),
+    repeating-linear-gradient(90deg, transparent 0 11%, #fee2a22b 13%, transparent 16% 21%);
+  animation: verdict-column var(--cutin-length) both;
+}
+.verdict-mark {
+  top: 70%; background: conic-gradient(from 45deg, transparent 0deg 21deg, #e4b98466 24deg,
+    transparent 28deg 66deg, #e4b98466 69deg, transparent 73deg 112deg, #e4b98466 115deg,
+    transparent 119deg 157deg, #e4b98466 160deg, transparent 164deg 202deg, #e4b98466 205deg,
+    transparent 209deg 248deg, #e4b98466 251deg, transparent 255deg 293deg,
+    #e4b98466 296deg, transparent 300deg 338deg, #e4b98466 342deg, transparent 346deg);
+  mask-image: radial-gradient(circle, transparent 31%, #000 45% 74%, transparent 80%);
+  animation: verdict-mark var(--cutin-length) both;
+}
+.verdict-wave {
+  top: 70%; background: radial-gradient(circle, transparent 45%, #e6c18869 50%, transparent 59%,
+    #c7874c4a 67%, #ffdfad8a 73%, transparent 85%);
+  animation: verdict-wave var(--cutin-length) both;
+}
+.verdict-mote {
+  position: absolute; left: var(--mote-x); top: var(--mote-y); width: .65cqh; aspect-ratio: .53;
+  background: #f6d5a4c1; rotate: 38deg;
+  animation: verdict-mote calc(5880ms - var(--mote-delay)) var(--mote-delay) ease-out both;
+}
+@keyframes verdict-camera {
+  from { transform: scale(1.07); } 29% { transform: translateY(4%) scale(1.105); }
+  54% { transform: translateY(2%) scale(1.035); } 65%, 72% { transform: translateY(-1%) scale(1.04); }
+  to { transform: none; }
+}
+@keyframes verdict-court {
+  from { opacity: .27; filter: brightness(.4) saturate(.69); }
+  22%, 59% { opacity: .84; filter: brightness(.63) saturate(.78); }
+  68% { opacity: .96; filter: brightness(.77) saturate(.94); }
+  to { opacity: .33; filter: brightness(.44); }
+}
+@keyframes verdict-scales {
+  0% { opacity: .08; transform: translateX(-50%) scale(.8); }
+  19%, 59% { opacity: .72; transform: translateX(-50%) scale(1); }
+  78% { opacity: .41; } 100% { opacity: 0; transform: translate(-50%, 5%) scale(1.04); }
+}
+@keyframes verdict-balance {
+  0%, 8% { transform: rotate(-8deg); } 19% { transform: rotate(6deg); }
+  33%, 100% { transform: rotate(0deg); }
+}
+@keyframes verdict-seal {
+  from { opacity: 0; transform: translate(-50%, -81%) rotate(var(--seal-angle)) scale(.63,.14); }
+  27% { opacity: .75; }
+  60% { opacity: .83; transform: translate(-50%, -33%) scale(.94,.23); }
+  to { opacity: 0; transform: translate(-50%, 38%) scale(1.03,.26); }
+}
+@keyframes verdict-column {
+  0%, 58% { opacity: 0; transform: scale(.58,.06); }
+  64% { opacity: .94; transform: scale(1,1); } 72% { opacity: .71; }
+  91%, 100% { opacity: 0; transform: scale(.39,1.25); }
+}
+@keyframes verdict-mark {
+  0%, 59% { opacity: 0; transform: translate(-50%, -50%) scale(.32,.11); }
+  68%, 77% { opacity: .82; transform: translate(-50%, -50%) scale(1,.23); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.13,.26); }
+}
+@keyframes verdict-wave {
+  0%, 63% { opacity: 0; transform: translate(-50%, -50%) scale(.22,.07); }
+  70% { opacity: var(--sequence-strength); }
+  90%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.71,.39); }
+}
+@keyframes verdict-mote {
+  from { opacity: 0; transform: scale(.25); } 25% { opacity: .8; }
+  to { opacity: 0; transform: translateY(9cqh) scale(.3); }
+}
+.ultimate-return-strike[data-theme=verdict] > i {
+  background: radial-gradient(ellipse, #d6ab6847 12%, transparent 40%, #f0ce8c94 50%, transparent 69%);
+}
+.ultimate-return-strike[data-theme=verdict] > b {
+  inset: -28% 35% 4%;
+  background: linear-gradient(90deg, transparent, #deb97a6d 34%, #fff2cdd4 51%, #c08c5266 68%, transparent);
+  animation-name: ultimate-return-ripple;
+}

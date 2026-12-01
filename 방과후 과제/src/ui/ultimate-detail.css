@@ -1,0 +1,105 @@
+/* Fine detail layers are animated by their existing scene timing. */
+.oath-aftershock > i {
+  position: absolute; inset: -8% -5%; border-radius: inherit;
+  background: repeating-linear-gradient(177deg, transparent 0 10%, #e78b5a4f 11%, transparent 12% 15%);
+  mask-image: radial-gradient(ellipse closest-side, transparent 49%, #000 60%, transparent 94%);
+}
+.oath-shock-threads {
+  position: absolute; inset: 25% -13% 32%;
+  background: repeating-linear-gradient(168deg, transparent 0 6%, #f9b88655 6.6%, transparent 7.2% 12%);
+  mask-image: radial-gradient(ellipse closest-side, transparent 27%, #000 65%, transparent 95%);
+  animation: oath-aftershock var(--cutin-length) both;
+}
+.oath-sweep > i { filter: drop-shadow(0 0 .8cqh #ffa0688f); }
+.oath-fault { filter: drop-shadow(0 .9cqh 1.6cqh #904b2594); }
+
+.bloom-flower > i > b {
+  position: absolute; inset: 5% 12%;
+  background: repeating-linear-gradient(78deg, transparent 0 17%, #c7fcfa86 18%, transparent 20% 28%);
+  mask-image: radial-gradient(ellipse, transparent 8%, #000 30%, transparent 68%);
+}
+.bloom-flower > i:nth-child(odd) { background-blend-mode: screen; }
+.bloom-dome > i {
+  position: absolute; inset: 6% 25%; border-radius: 50%; border: 1px solid #e3fff337;
+  transform: rotate(30deg);
+}
+.bloom-dome > i:nth-child(2) { inset: 10% 8%; transform: rotate(-24deg); }
+.bloom-dome > i:nth-child(3) { inset: 14% 2%; transform: rotate(8deg); }
+.bloom-caustics {
+  position: absolute; inset: 64% 0 9%;
+  background: repeating-conic-gradient(from 10deg at 50% 0, transparent 0deg 14deg, #cef4fd56 17deg, transparent 23deg 32deg);
+  mask-image: radial-gradient(ellipse, #000 11%, transparent 72%);
+  animation: bloom-rain var(--cutin-length) both;
+}
+
+.lullaby-butterfly > :is(i,b)::after {
+  content: ""; position: absolute; inset: 9%; border-radius: inherit;
+  background: repeating-conic-gradient(from 8deg at 80% 63%, transparent 0 21deg, #5569a76e 23deg, transparent 28deg 43deg);
+}
+.lullaby-moon::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-linear-gradient(142deg, #f4f1ff55 0 .45cqh, transparent .8cqh 1.6cqh);
+  mask-image: radial-gradient(ellipse at 64% 42%, transparent 64%, #000 79%, transparent 94%);
+}
+.lullaby-rays {
+  position: absolute; inset: 4% -4% 9%;
+  background: repeating-conic-gradient(from -34deg at 70% 16%, transparent 0deg 12deg, #b5bcfa43 18deg, transparent 26deg 31deg);
+  mask-image: radial-gradient(ellipse at 66% 27%, #000 9%, transparent 72%);
+  animation: lullaby-wave var(--cutin-length) both;
+}
+
+/* Sera: a natural tapered outer corolla and a distinct curled inner corolla. */
+.bloom-flower > i {
+  width: 26%; left: 37%; height: 47%;
+  border: 0; border-radius: 0;
+  clip-path: shape(from 50% 100%, curve to 18% 66% with 36% 82% / 19% 79%,
+    curve to 5% 27% with 1% 54% / 1% 42%, curve to 58% 1% with 12% 8% / 34% 3%,
+    curve to 97% 30% with 75% 2% / 94% 14%, curve to 78% 67% with 100% 46% / 87% 59%,
+    curve to 50% 100% with 60% 80% / 56% 94%, close);
+  background: radial-gradient(ellipse at 53% 7%, #f1ffffdc, #a8f5f299 31%, #5789b746 57%, #6f92a838 75%, transparent),
+    linear-gradient(92deg, #c8ffffaa, #48678967 23%, #bae9f99c 50%, #46728d80 75%, #d9feffe0);
+  filter: drop-shadow(0 0 .6cqh #c7f6ff87);
+}
+.bloom-flower > i[data-inner=true] {
+  width: 19%; left: 40.5%; height: 30%;
+  background: radial-gradient(ellipse at 57% 13%, #f1ffffe8, #aeecf2a0 35%, #6d9dbe75 64%, transparent 93%);
+}
+.bloom-stamen {
+  position: absolute; inset: 43%; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #d7fff4c4 17%, #acfff651 42%, transparent 71%);
+  box-shadow: 0 0 2cqh #aaffef50;
+}
+
+/* Elise: tapered forewings and small curved hindwings read as a silhouette at any scale. */
+.lullaby-butterfly > :is(i,b) {
+  top: -4%; width: 53%; height: 108%; border: 0; border-radius: 0;
+  clip-path: shape(from 100% 60%, curve to 14% 5% with 63% 12% / 29% -2%,
+    curve to 18% 56% with -4% 13% / 4% 38%, curve to 27% 96% with 19% 71% / 9% 86%,
+    curve to 100% 60% with 47% 108% / 79% 78%, close);
+  background: radial-gradient(ellipse at 93% 56%, #f4ffffd9 4%, #ace1ffc9 23%, #8d95d1a8 51%, #e1e8ffc4 81%, #f6eaffdd);
+}
+.lullaby-butterfly > b {
+  clip-path: shape(from 0 60%, curve to 86% 5% with 37% 12% / 71% -2%,
+    curve to 82% 56% with 104% 13% / 96% 38%, curve to 73% 96% with 81% 71% / 91% 86%,
+    curve to 0 60% with 53% 108% / 21% 78%, close);
+}
+.lullaby-butterfly > span {
+  position: absolute; left: 47%; top: 36%; width: 6%; height: 41%; border-radius: 50%;
+  background: linear-gradient(#f0f8ff, #8879aa);
+  box-shadow: 0 0 .3cqh #f3eeffab;
+}
+.lullaby-butterfly { filter: drop-shadow(0 0 .42cqh #acd6ff75); }
+
+/* Vera: a narrow white-hot edge riding on a wider, darker pressure front. */
+.oath-sweep {
+  clip-path: shape(from 0 78%, curve to 100% 32% with 24% 40% / 64% -1%,
+    curve to 0 78% with 59% 16% / 27% 51%, close);
+  background: linear-gradient(178deg, #55182630, #7f2033d4 29%, #ed522ead 49%, #ff9a63d9 67%, #41101a4d);
+}
+.oath-sweep > em {
+  position: absolute; inset: 0;
+  background: linear-gradient(95deg, #a32b3322, #ffb27cbb 42%, #fff2dbeb 73%, #ff95648f);
+  clip-path: shape(from 0 78%, curve to 100% 32% with 24% 40% / 64% -1%,
+    curve to 0 78% with 64% 3% / 24% 44%, close);
+  filter: drop-shadow(0 0 .4cqh #ff9b66);
+}

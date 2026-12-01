@@ -1,27 +1,40 @@
 import { useState } from 'react'
+import type { CSSProperties } from 'react'
 import { roster } from '../data/roster'
 import { slotNames } from '../data/cards'
 import { assetUrl } from '../data/assets'
-import type { Card, Unit } from '../game/types'
+import { equippedPortraitAsset } from '../data/outfits'
+import { useGame } from '../store'
+import type { Card } from '../game/types'
 import { elementInfo } from '../game/elements'
-import { statusNames } from '../game/battle'
-import type { Status } from '../game/types'
+import type { ProgressReward } from '../game/progress'
 
 const glyphs: Record<string, string> = {
   ian_portrait: '◈', sera_portrait: '✦', kain_portrait: '✕',
   enemy_failure: '◬', enemy_resident: '◌', enemy_patient: '◔', enemy_eater: '◇', enemy_mother: '♜',
+  enemy_chainBeast: '◇', enemy_bailiff: '⚔', enemy_presskeeper: '▤', enemy_echoReplica: '◈', enemy_originalGuard: '⛨',
+  enemy_maskedDeputy: '◒', enemy_regent: '♜', enemy_clockWarden: '◴', enemy_abel: '♛',
   공격: '✕', 방어: '◇', 지원: '✦', 전술: '◈', 특수: '✶', 저주: '◬',
 }
 
-export function Visual({ id, kind, glyph }: { id: string; kind: string; glyph?: string }) {
-  return <VisualImage key={id} id={id} kind={kind} glyph={glyph} />
+export function menuFrameStyle(kind: 'panel' | 'party' | 'equipment'): CSSProperties {
+  const url = assetUrl('menu_frame_' + kind)
+  return url ? { '--menu-frame-image': 'url("' + url + '")' } as CSSProperties : {}
 }
 
-function VisualImage({ id, kind, glyph }: { id: string; kind: string; glyph?: string }) {
-  const [failed, setFailed] = useState(false)
-  const url = assetUrl(id)
+export function Visual({ id, kind, glyph, baseArt = false, preferredId }: {
+  id: string; kind: string; glyph?: string; baseArt?: boolean; preferredId?: string
+}) {
+  const assetId = useGame(state => preferredId ?? (baseArt ? id : equippedPortraitAsset(id, state.save.settings.activeOutfits)))
+  return <VisualImage key={assetId + ':' + id} id={id} assetId={assetId} kind={kind} glyph={glyph} />
+}
+
+function VisualImage({ id, assetId, kind, glyph }: { id: string; assetId: string; kind: string; glyph?: string }) {
+  const [failed, setFailed] = useState<string>()
+  const skinUrl = assetId === id ? undefined : assetUrl(assetId)
+  const url = skinUrl && failed !== skinUrl ? skinUrl : assetUrl(id)
   return <div className={'visual ' + kind} aria-hidden="true">
-    {url && !failed ? <img src={url} alt="" onError={() => setFailed(true)} /> : <span>{glyphs[glyph ?? id] ?? '✧'}</span>}
+    {url && url !== failed ? <img key={url} src={url} alt="" onError={() => setFailed(url)} /> : <span>{glyphs[glyph ?? id] ?? '✧'}</span>}
   </div>
 }
 
@@ -45,13 +58,10 @@ export function CardFace({ card, cost = card.cost, fullArt = false, availability
   </div>
   return <>{meta}{art}{copy}</>
 }
-export function UnitFace({ unit }: { unit: Unit }) {
-  return <>
-    <Visual id={unit.portraitAssetId} kind="unit-art" />
-    <strong>{unit.name}</strong>
-    <span className="unit-stat">{elementInfo[unit.element].name}</span>
-    <meter min={0} max={unit.maxHp} value={unit.currentHp} aria-label={unit.name + ' 체력'} />
-    <span className="unit-stat">HP {unit.currentHp}/{unit.maxHp} · 보호막 {unit.shield}</span>
-    <span className="status">{Object.entries(unit.statusEffects).map(([key, value]) => statusNames[key as Status] + ' ' + value).join(' · ') || (unit.isAlive ? '' : '쓰러짐')}</span>
-  </>
+export function RewardAmounts({ reward }: { reward: ProgressReward }) {
+  return <span className="reward-amounts">
+    <span>경험치 {reward.xp.toLocaleString('ko-KR')}</span>
+    <span>골드 {reward.gold.toLocaleString('ko-KR')}</span>
+    <span>기억 결정 {reward.memory.toLocaleString('ko-KR')}</span>
+  </span>
 }

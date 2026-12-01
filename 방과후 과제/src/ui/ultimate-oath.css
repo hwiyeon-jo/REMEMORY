@@ -1,0 +1,192 @@
+.ultimate-cinematic.ultimate-sequence[data-theme=oath] { background: #100a0c; }
+.ultimate-sequence[data-theme=oath] .sequence-camera { animation-name: oath-camera; }
+.ultimate-sequence[data-theme=oath] .sequence-backdrop { animation-name: oath-ruins; }
+.ultimate-sequence[data-theme=oath] .sequence-actor { animation-name: oath-actor; }
+
+.oath-ground {
+  position: absolute;
+  inset: 66% -10% 0;
+  background: radial-gradient(ellipse at 47% 69%, #5b211e45 0%, #31151450 42%, transparent 73%);
+  animation: oath-ground var(--cutin-length) both;
+}
+.oath-effects { position: absolute; inset: 0; }
+.oath-blade-charge {
+  position: absolute;
+  top: 38%;
+  left: 51%;
+  width: min(27cqw, 43cqh);
+  height: 13cqh;
+  transform-origin: 1% 50%;
+  background: radial-gradient(ellipse, #ffb57aa8, #b7352190 15%, #4a131b44 28%, transparent 66%);
+  clip-path: polygon(0 49%, 29% 19%, 83% 32%, 100% 52%, 73% 76%, 28% 77%);
+  animation: oath-charge var(--cutin-length) both;
+}
+.oath-sweep, .oath-aftershock, .oath-fault {
+  position: absolute;
+  left: -8%;
+  width: 116%;
+  transform-origin: 32% 50%;
+}
+.oath-sweep {
+  top: 30%;
+  height: 29cqh;
+  rotate: -5deg;
+  clip-path: polygon(0 65%, 25% 36%, 47% 17%, 68% 16%, 87% 26%, 100% 53%,
+    82% 42%, 67% 42%, 49% 54%, 30% 67%, 13% 80%, 2% 82%);
+  background: linear-gradient(178deg, #26070e 17%, #632027 34%, #be3a32 50%,
+    #fa9468 54%, #782128 61%, #360910 75%);
+  animation: oath-sweep var(--cutin-length) both;
+}
+.oath-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 2% 0;
+  background: radial-gradient(ellipse at 59% 51%, #ffe2ae75, transparent 43%),
+    repeating-linear-gradient(171deg, transparent 0 10%, #f16a4252 13%, transparent 18%);
+}
+.oath-aftershock {
+  top: 43%;
+  height: 19cqh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse closest-side, #10070a00 47%, #70203554 54%,
+    #c84339a8 66%, #e9885066 71%, transparent 87%);
+  animation: oath-aftershock var(--cutin-length) both;
+}
+.oath-fault {
+  top: 53%;
+  height: 23cqh;
+  background: linear-gradient(0deg, #351016, #9c3127 35%, #e98555 52%, #672020 73%);
+  clip-path: polygon(0 72%, 15% 65%, 24% 62%, 32% 48%, 45% 56%, 52% 39%, 63% 43%,
+    69% 35%, 83% 38%, 94% 18%, 100% 15%, 100% 22%, 94% 25%, 84% 46%, 70% 41%,
+    64% 54%, 53% 49%, 47% 64%, 33% 56%, 25% 71%, 14% 68%, 0 78%);
+  animation: oath-fault var(--cutin-length) both;
+}
+.oath-ember {
+  position: absolute;
+  left: var(--ember-origin);
+  top: 59%;
+  width: calc(clamp(3px, .7cqh, 8px) * var(--ember-size));
+  aspect-ratio: 1.6;
+  border-radius: 50%;
+  rotate: -12deg;
+  background: #ec764a;
+  box-shadow: 0 0 1cqh #de352a;
+  animation: oath-ember 1560ms var(--ember-delay) ease-out both;
+}
+.oath-ember[data-dust=true] {
+  top: 79%;
+  width: calc(5cqh * var(--ember-size));
+  background: radial-gradient(ellipse, #913f3666, #3b161933 45%, transparent 70%);
+  box-shadow: none;
+  animation-duration: 2200ms;
+}
+@keyframes oath-camera {
+  0% { transform: translateY(-11%) scale(1.19); }
+  14% { transform: translateY(-2%) scale(1.07); }
+  31% { transform: translate(-2%, 1%) rotate(-2.8deg) scale(1.11); }
+  45% { transform: translate(-4%, 0) rotate(-1.7deg) scale(1.09); }
+  58% { transform: translate(2%, 0) rotate(.7deg) scale(1.065); }
+  63%, 70% { transform: translate(2%, .5%) rotate(1deg) scale(1.065); }
+  100% { transform: scale(.998); }
+}
+@keyframes oath-ruins {
+  0% { opacity: .22; filter: brightness(.32) sepia(.13); }
+  14%, 58% { opacity: .88; filter: brightness(.64) saturate(.8); }
+  65% { opacity: .94; filter: brightness(.75) saturate(.95); }
+  100% { opacity: .42; filter: brightness(.4) saturate(.6); }
+}
+@keyframes oath-actor {
+  0% { opacity: .24; filter: brightness(.48); }
+  15% { opacity: 1; filter: brightness(.92); transform: none; }
+  34% { opacity: 1; transform: translateX(-1.2%); }
+  46%, 62% { opacity: 1; transform: translateX(.9%); }
+  82%, 100% { opacity: 1; transform: none; }
+}
+@keyframes oath-ground {
+  0% { opacity: .28; transform: scale(.9); }
+  30%, 75% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: .15; transform: scale(1); }
+}
+@keyframes oath-charge {
+  0%, 14% { opacity: 0; transform: translateY(14%) rotate(32deg) scaleX(.5); }
+  30% { opacity: .68; transform: translateY(1%) rotate(-22deg) scaleX(.72); }
+  38% { opacity: .92; transform: translateY(-17%) rotate(-35deg) scaleX(.95); }
+  45%, 100% { opacity: 0; transform: rotate(-3deg) scaleX(1.12); }
+}
+@keyframes oath-sweep {
+  0%, 39% { opacity: 0; transform: translateX(-23%) scaleX(.28); }
+  45% { opacity: .77; transform: translateX(-8%) scaleX(.96); }
+  54% { opacity: .62; transform: translateX(16%) scaleX(1.25); }
+  61%, 100% { opacity: 0; transform: translateX(28%) scaleX(1.34); }
+}
+@keyframes oath-aftershock {
+  0%, 58% { opacity: 0; transform: translateX(-24%) scale(.38, .45); }
+  64% { opacity: var(--sequence-strength); transform: translateX(-4%) scale(1.02, .75); }
+  72% { opacity: .51; transform: translateX(18%) scale(1.23, 1.05); }
+  86%, 100% { opacity: 0; transform: translateX(34%) scale(1.42, 1.27); }
+}
+@keyframes oath-fault {
+  0%, 15% { opacity: 0; transform: scale(.14, .25); }
+  30% { opacity: .45; transform: scale(.56, .33); }
+  57% { opacity: .22; transform: scale(.82, .4); }
+  64%, 69% { opacity: .94; transform: scale(1.05, 1); }
+  89%, 100% { opacity: 0; transform: scale(1.13, .64); }
+}
+@keyframes oath-ember {
+  from { opacity: 0; transform: translate(0, 5cqh) scale(.35); }
+  23% { opacity: .77; }
+  to { opacity: 0; transform: translate(var(--ember-drift), var(--ember-rise)) scale(.83); }
+}
+.ultimate-return-strike[data-theme=oath] > i {
+  background: radial-gradient(ellipse, #d3673f74 0%, #8b222d63 24%, transparent 45%, #e86c4399 50%, transparent 72%);
+}
+.ultimate-return-strike[data-theme=oath] > b {
+  inset: 25% -24%;
+  background: linear-gradient(174deg, transparent 44%, #801e2f8c 46%, #f4a171d2 49%, #9526357a 56%, transparent 60%);
+}
+
+.oath-sweep {
+  isolation: isolate;
+  background: linear-gradient(179deg, #18080a 19%, #47101b 34%, #932536 43%, #da522d 50%,
+    #eb9a66 53%, #861e24 56%, #410c16 65%, #17060b 81%);
+}
+.oath-sweep > :is(i,b) {
+  position: absolute;
+  inset: 0;
+  transform-origin: 5% 50%;
+}
+.oath-sweep > i {
+  background: linear-gradient(90deg, transparent, #ff813d66 37%, #fff1c9db 71%, transparent);
+  clip-path: polygon(1% 65%, 29% 44%, 53% 28%, 73% 26%, 94% 36%, 82% 33%, 73% 30%, 54% 32%, 30% 49%);
+  animation: oath-hot-edge var(--cutin-length) both;
+}
+.oath-sweep > b {
+  background: repeating-linear-gradient(170deg, transparent 0 7%, #f5854b44 8%, transparent 9% 13%);
+  mask-image: linear-gradient(90deg, transparent, #000 30%, #000 80%, transparent);
+  animation: oath-hot-edge var(--cutin-length) both reverse;
+}
+.oath-heat {
+  position: absolute;
+  inset: 34% -8% 29%;
+  backdrop-filter: blur(2px) saturate(1.35);
+  mask-image: radial-gradient(ellipse closest-side, transparent 48%, #000 65%, transparent 90%);
+  animation: oath-aftershock var(--cutin-length) both;
+}
+.oath-dust-roll {
+  position: absolute;
+  inset: 59% -15% -9%;
+  background: radial-gradient(ellipse at 26% 70%, #7c281d66, transparent 43%),
+    radial-gradient(ellipse at 68% 48%, #aa482e65, transparent 49%),
+    radial-gradient(ellipse at 54% 84%, #551b24ac, transparent 56%);
+  animation: oath-dust-roll var(--cutin-length) both;
+}
+@keyframes oath-hot-edge {
+  0%, 38% { opacity: .12; transform: translateX(-12%); }
+  48% { opacity: .93; }
+  61%, 100% { opacity: .12; transform: translateX(11%); }
+}
+@keyframes oath-dust-roll {
+  0%, 60% { opacity: 0; transform: translateX(-15%) scale(.8); }
+  72% { opacity: .78; }
+  100% { opacity: 0; transform: translateX(13%) scale(1.14); }
+}
