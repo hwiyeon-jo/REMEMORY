@@ -31,6 +31,7 @@ export function TitleScreen() {
   const [importLegacy, setImportLegacy] = useState(legacyAvailable)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const [registrationComplete, setRegistrationComplete] = useState(false)
   const motion = phase === 'loading' || phase === 'playing'
 
   useEffect(() => {
@@ -58,6 +59,7 @@ export function TitleScreen() {
     if (pending) return
     const fields = new FormData(event.currentTarget)
     setError('')
+    setRegistrationComplete(false)
     setPending(true)
     try {
       await authenticate({
@@ -65,6 +67,11 @@ export function TitleScreen() {
         username: String(fields.get('username') ?? ''), password: String(fields.get('password') ?? ''),
         nickname: String(fields.get('nickname') ?? ''),
       })
+      if (mode === 'register') {
+        setRegistrationComplete(true)
+        setMode('login')
+        return
+      }
       start(useGame.getState().save.settings.reducedMotion)
     } catch (failure) {
       setError(failure instanceof Error && !(failure instanceof DOMException) ? failure.message : '브라우저에서 계정 저장소를 사용할 수 없습니다.')
@@ -85,7 +92,7 @@ export function TitleScreen() {
         <header><p>RE:MEMORY</p><h1>{mode === 'login' ? '로그인' : '회원가입'}</h1></header>
         <div className="account-switch" role="group" aria-label="계정 메뉴">
           <button type="button" disabled={pending} aria-pressed={mode === 'login'} onClick={() => { setMode('login'); setError('') }}>로그인</button>
-          <button type="button" disabled={pending} aria-pressed={mode === 'register'} onClick={() => { setMode('register'); setError('') }}>회원가입</button>
+          <button type="button" disabled={pending} aria-pressed={mode === 'register'} onClick={() => { setMode('register'); setError(''); setRegistrationComplete(false) }}>회원가입</button>
         </div>
         <small>계정과 진행 기록은 이 브라우저에 저장됩니다.</small>
         <label htmlFor="account-username">아이디</label>
@@ -100,6 +107,7 @@ export function TitleScreen() {
           {legacyAvailable && <label className="legacy-choice"><input type="checkbox" checked={importLegacy}
             onChange={event => setImportLegacy(event.target.checked)} /> 기존 진행 이어가기</label>}
         </>}
+        {registrationComplete && <p role="status">회원가입이 완료됐어요. 비밀번호를 입력해 로그인해 주세요.</p>}
         {error && <p role="alert">{error}</p>}
         <button className="primary" type="submit" disabled={pending}>{pending ? '기록 확인 중…' : mode === 'login' ? '로그인하고 계속' : '계정 만들기'}</button>
       </form>

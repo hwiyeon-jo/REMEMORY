@@ -116,6 +116,10 @@ export const useGame = create<Game>((set, get) => {
         const created = recordLoginDay({ ...base, progress: base.progress ?? newProgress(), settings: { ...base.settings, nickname } })
         if (!await createSaveDatabase(emptySave, id).write(created)) throw new Error('계정의 기록을 저장할 수 없습니다.')
       })
+      if (input.mode === 'register') {
+        set({ legacyAvailable: !!legacy.progress && canImportLegacy() })
+        return
+      }
       const accountDatabase = createSaveDatabase(emptySave, username)
       const loaded = await accountDatabase.load()
       setActiveAccount(username)
